@@ -7,6 +7,8 @@ plugins {
 }
 
 android {
+    // de taal is in de app te kiezen, dus alle talen horen ook in een app bundle (Play)
+    bundle { language { enableSplit = false } }
     namespace = "com.ericbruggema.taskbarstats"
     compileSdk = 35
 
@@ -14,8 +16,8 @@ android {
         applicationId = "com.ericbruggema.taskbarstatsmobile"
         minSdk = 26
         targetSdk = 35
-        versionCode = 11
-        versionName = "0.8.1"
+        versionCode = 12
+        versionName = "0.9"
     }
     // Ondertekening voor de release-build: keystore.properties + .jks staan naast gradlew en zijn git-ignored
     val ksProps = Properties().apply {

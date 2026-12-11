@@ -42,6 +42,7 @@ class MonitorService : Service() {
     private var ticks = 0
 
     override fun onBind(i: Intent?): IBinder? = null
+    override fun attachBaseContext(newBase: Context) = super.attachBaseContext(Lang.wrap(newBase))
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         // actie "Stop" in de melding
@@ -60,6 +61,7 @@ class MonitorService : Service() {
         ShizukuCpu.init(this)
         if (!running) {
             running = true; Sampler.acquire(this)
+            Firewall.watch(this)
             registerReceiver(screenOn, IntentFilter(Intent.ACTION_SCREEN_ON))
             handler.post(tick)
         }
@@ -112,7 +114,7 @@ class MonitorService : Service() {
     }
 
     private fun mainTitle(s: Snapshot) = "MEM ${Fmt.percent(s.memPercent)}   ↓ ${Fmt.rate(s.rxBps)}   ↑ ${Fmt.rate(s.txBps)}"
-    private fun mainText(s: Snapshot) = "Disk ${Fmt.percent(s.storagePercent)}   Ping ${s.pingMs?.let { "$it ms" } ?: "—"}"
+    private fun mainText(s: Snapshot) = "Disk ${Fmt.percent(s.storagePercent)}   Ping ${s.pingMs?.let { Fmt.ms(it) } ?: "—"}"
 
     private fun build(first: String? = null): Notification {
         val s = Sampler.snapshot
@@ -134,6 +136,7 @@ class MonitorService : Service() {
         sigs.clear()
         StatusBarOverlay.remove(this)
         getSystemService(NotificationManager::class.java).apply { for (i in StatusItems.ALL.indices) cancel(ID_ITEM + i) }
+        Firewall.unwatch(this)
         if (running) { running = false; Sampler.release() }
         super.onDestroy()
     }

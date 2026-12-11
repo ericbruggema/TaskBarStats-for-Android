@@ -94,8 +94,8 @@ object Sampler {
         StatsRenderer.freeWord = app.getString(R.string.free_word)
         StatsRenderer.dataWord = app.getString(R.string.data_word_mobile)
         StatsRenderer.connWords = arrayOf(R.string.conn_offline, R.string.conn_wifi, R.string.conn_mobile, R.string.conn_other).map { app.getString(it) }.toTypedArray()
-        thread = Thread({ loop(app) }, "sampler").also { it.isDaemon = true; it.start() }
-        pingThread = Thread({ pingLoop() }, "ping").also { it.isDaemon = true; it.start() }
+        thread = Thread({ guarded("sampler") { loop(app) } }, "sampler").also { it.isDaemon = true; it.start() }
+        pingThread = Thread({ guarded("ping") { pingLoop() } }, "ping").also { it.isDaemon = true; it.start() }
     }
 
     /** Scherm gaat aan: de wachttijd van beide threads meteen afbreken, zodat de cijfers direct vers zijn. */
@@ -104,6 +104,22 @@ object Sampler {
     @Synchronized fun release() {
         if (--users > 0) return
         users = 0; running = false
+    }
+
+    /**
+     * Een onverwachte fout in een meetthread stopt de app niet meer: de fout komt met stack in het logboek (en als rapport) en de thread
+     * start opnieuw, met steeds iets meer wachttijd. Na 5 mislukte pogingen geeft hij het op (de rest van de app blijft werken).
+     */
+    private fun guarded(name: String, body: () -> Unit) {
+        var failures = 0
+        while (running) {
+            try { body(); return }
+            catch (e: Exception) {
+                AppLog.report(name, "The $name thread failed" + (if (failures < 4) " and restarts" else " and was stopped"), e)
+                if (++failures >= 5) return
+                try { Thread.sleep(2000L * failures) } catch (_: InterruptedException) { }
+            }
+        }
     }
 
     private val mMem = ArrayDeque<Float>(); private val mRx = ArrayDeque<Float>(); private val mTx = ArrayDeque<Float>()

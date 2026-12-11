@@ -1,17 +1,17 @@
 <div align="center">
 
-# TaskBarStatsMobile (experimentell)
+# TaskBarStats for Android (experimentell)
 
 **Arbeitsspeicher, Netzwerk, Speicher und Ping live auf deinem Android-Telefon: Statusleiste, Widgets, Benachrichtigung und Cockpit.**
 
-<a href="https://github.com/ericbruggema/TaskBarStatsMobile"><img alt="Gefällt es dir? Gib einen Stern auf GitHub" src="https://img.shields.io/badge/%E2%98%85%20Gef%C3%A4llt%20es%20dir?%20Gib%20einen%20Stern%20auf%20GitHub-FFC107?style=for-the-badge"></a>
+<a href="https://github.com/ericbruggema/TaskBarStats-for-Android"><img alt="Gefällt es dir? Gib einen Stern auf GitHub" src="https://img.shields.io/badge/%E2%98%85%20Gef%C3%A4llt%20es%20dir?%20Gib%20einen%20Stern%20auf%20GitHub-FFC107?style=for-the-badge"></a>
 <a href="https://taskbarstats.com"><img alt="taskbarstats.com" src="https://img.shields.io/badge/%F0%9F%8C%90%20taskbarstats.com-3DDC84?style=for-the-badge"></a>
-<a href="https://github.com/ericbruggema/TaskBarStatsMobile/releases/latest"><img alt="Neueste APK herunterladen" src="https://img.shields.io/badge/Neueste%20APK%20herunterladen-4FC3F7?style=for-the-badge&logo=android&logoColor=white"></a>
+<a href="https://github.com/ericbruggema/TaskBarStats-for-Android/releases/latest"><img alt="Neueste APK herunterladen" src="https://img.shields.io/badge/Neueste%20APK%20herunterladen-4FC3F7?style=for-the-badge&logo=android&logoColor=white"></a>
 
 <sub>Öffne die Seite und tippe unter <em>Assets</em> auf die <code>.apk</code>-Datei. Die App kann auch selbst nach Updates suchen (standardmäßig aus).</sub>
 
-<a href="https://github.com/ericbruggema/TaskBarStatsMobile/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/ericbruggema/TaskBarStatsMobile?label=latest&color=4FC3F7"></a>
-<a href="https://github.com/ericbruggema/TaskBarStatsMobile/actions/workflows/android.yml"><img alt="Android CI" src="https://github.com/ericbruggema/TaskBarStatsMobile/actions/workflows/android.yml/badge.svg"></a>
+<a href="https://github.com/ericbruggema/TaskBarStats-for-Android/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/ericbruggema/TaskBarStats-for-Android?label=latest&color=4FC3F7"></a>
+<a href="https://github.com/ericbruggema/TaskBarStats-for-Android/actions/workflows/android.yml"><img alt="Android CI" src="https://github.com/ericbruggema/TaskBarStats-for-Android/actions/workflows/android.yml/badge.svg"></a>
 <img alt="Android 8.0+" src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white">
 <img alt="MIT" src="https://img.shields.io/badge/license-MIT-lightgrey">
 
@@ -19,7 +19,7 @@
 
 </div>
 
-TaskBarStatsMobile ist der Android-Begleiter des Windows-Monitors [TaskbarStats](https://github.com/ericbruggema/TaskbarStats): Arbeitsspeicher, Netzwerk, Speicher, Ping und Temperatur live auf einem Android-Smartphone oder -Tablet, als Dashboard, Vollbild-Cockpit, Widget auf dem Startbildschirm, dauerhafte Benachrichtigung (auch auf dem Sperrbildschirm), Schnelleinstellungs-Kachel und winzige Zahlen **in der Statusleiste** neben Uhr und Systemsymbolen. Kacheln lassen sich ausblenden und umsortieren, jedes Widget hat eigene Einstellungen, und die CPU-Auslastung ist optional (siehe unten).
+TaskBarStats for Android ist der Android-Begleiter des Windows-Monitors [TaskbarStats](https://github.com/ericbruggema/TaskbarStats): Arbeitsspeicher, Netzwerk, Speicher, Ping und Temperatur live auf einem Android-Smartphone oder -Tablet, als Dashboard, Vollbild-Cockpit, Widget auf dem Startbildschirm, dauerhafte Benachrichtigung (auch auf dem Sperrbildschirm), Schnelleinstellungs-Kachel und winzige Zahlen **in der Statusleiste** neben Uhr und Systemsymbolen. Kacheln lassen sich ausblenden und umsortieren, jedes Widget hat eigene Einstellungen, und die CPU-Auslastung ist optional (siehe unten).
 Der Akku fehlt mit Absicht: Android zeigt ihn schon überall an.
 
 Dies ist eine eigenständige Kotlin- / Jetpack-Compose-App, keine Portierung des WinForms-Codes. Sie übernimmt nur die Idee, die Farbthemen und das Layout der Windows-App.
@@ -32,19 +32,60 @@ Dies ist eine eigenständige Kotlin- / Jetpack-Compose-App, keine Portierung des
 |---|---|---|
 | ![Widget](docs/screenshots/homescreen.png) | ![Benachrichtigung](docs/screenshots/notification.png) | ![Sperrbildschirm](docs/screenshots/lockscreen.png) |
 
-**Demo (Englisch):** [57-s-Teaser](docs/videos/taskbarstatsmobile-teaser-en.mp4) · [151-s-Tour](docs/videos/taskbarstatsmobile-tour-en.mp4) · [Gif](docs/videos/taskbarstatsmobile-hero-en.gif) (Hochformat; Bildschirmaufnahmen des Emulators mit erfundenem Datenverkehr; Werkzeuge in [tools/demo](tools/demo)).
+**Demo (Englisch):** [57-s-Teaser](docs/videos/taskbarstats-android-teaser-en.mp4) · [151-s-Tour](docs/videos/taskbarstats-android-tour-en.mp4) · [Gif](docs/videos/taskbarstats-android-hero-en.gif) (Hochformat; Bildschirmaufnahmen des Emulators mit erfundenem Datenverkehr; Werkzeuge in [tools/demo](tools/demo)).
 
-[Datenschutzerklärung](PRIVACY.de.md): Die App sammelt nichts und sendet nichts, außer einer Ping-Verbindung zu `1.1.1.1` (und, nur wenn du es einschaltest, einer täglichen Update-Prüfung bei GitHub).
+[Datenschutzerklärung](PRIVACY.de.md): Die App sammelt nichts und sendet nichts, außer einer Ping-Verbindung zu `1.1.1.1` (und, nur wenn du es verlangst, einer täglichen Update-Prüfung bei GitHub oder dem Nachschlagen der Namen hinter den Verbindungen einer App).
 
 Alle Screenshots stammen aus einem Android-15-Emulator mit eigenem (erfundenem) Datenverkehr; keine personenbezogenen Daten. Die Screenshots zeigen die englische Oberfläche.
 
+## Neu in 0.9: jede App ansehen und steuern, und Arabisch
+
+| Alle Apps | Eine App: Steuerung | Aktiv, Akku, Verbindungen |
+|---|---|---|
+| ![Alle Apps](docs/screenshots/app-list.png) | ![Eine App: Steuerung](docs/screenshots/app-controls.png) | ![Aktiv, Akku, Verbindungen](docs/screenshots/app-running.png) |
+
+- **Apps → Alle Apps**: alle Apps in einer Liste, sortiert nach Daten, Hintergrunddaten, CPU, Arbeitsspeicher, Akku, Speicher oder Bildschirmzeit. Tippe auf eine für ihre eigene Seite.
+- **Eine Seite pro App**: Datenverbrauch (jetzt, heute, 7 oder 30 Tage; WLAN und Mobilfunk; bei Nutzung und im Hintergrund; pro Tag oder Woche), laufende Prozesse und Dienste, wie oft sie neu gestartet ist, Akkuverbrauch, offene Verbindungen, Speicher und Bildschirmzeit.
+- **Das Internet einer App sperren**, ohne Root und ohne VPN: im WLAN, im Mobilfunk oder beides. **Hintergrundaktivität einschränken** und **Beenden erzwingen** auf derselben Seite.
+- **Warnungen pro App**: zu viele Hintergrunddaten, CPU, Arbeitsspeicher oder Akku, dazu ein Tageslimit für die Daten einer einzelnen App.
+- **Eigene Warntöne**: pro Warnung der Standardton, stumm, ein Systemton oder deine eigene Audiodatei, mit Testknopf.
+- **Arabisch**, mit Layout von rechts nach links, und eine **Sprachwahl** in der App.
+
+| Gesperrte Apps, mit einem Knopf zurück | Warnungen pro App mit Ton | Sprache |
+|---|---|---|
+| ![Gesperrte Apps, mit einem Knopf zurück](docs/screenshots/app-blocked.png) | ![Warnungen pro App mit Ton](docs/screenshots/alerts.png) | ![Sprache](docs/screenshots/language.png) |
+
+| Arabisch: Live | Arabisch: eine App |
+|---|---|
+| ![Arabisch: Live](docs/screenshots/arabic-live.png) | ![Arabisch: eine App](docs/screenshots/arabic-app.png) |
+
+### Was braucht was
+
+| Funktion | Benötigt |
+|---|---|
+| Daten pro App, Speicher, Bildschirmzeit, Warnung bei Hintergrunddaten, Tageslimit | Nutzungszugriff |
+| Internet sperren | [Shizuku](https://shizuku.rikka.app/) und Android 11 oder neuer |
+| Hintergrund einschränken, Beenden erzwingen, Live-Geschwindigkeit pro App, Prozesse, Dienste, Akku pro App, Verbindungen, Warnungen für CPU / Arbeitsspeicher / Akku | Shizuku |
+| Eigene Audiodatei als Warnton | Android 10 oder neuer |
+
+### Gut zu wissen
+
+- Android vergisst Sperren beim Neustart. Die App setzt sie erneut, sobald Shizuku läuft und die App geöffnet ist oder der Live-Monitor läuft.
+- *Nur* WLAN oder *nur* Mobilfunk zu sperren funktioniert, solange der Live-Monitor läuft, weil die App Netzwechseln folgen muss.
+- System-Apps sind geschützt: Ihre Steuerung musst du erst anfordern. Kernteile von Android, Shizuku und diese App lassen sich nicht sperren.
+- Die Akkuwerte pro App sind Androids eigene Schätzungen seit der letzten vollen Ladung.
+- Bei Verbindungen siehst du IP-Adressen und Ports, nicht was gesendet wird. Namen werden erst nachgeschlagen, wenn du auf den Knopf tippst.
+- Die arabische Übersetzung wurde noch nicht von Muttersprachlern geprüft. Korrekturen sind willkommen.
+- Nur auf einem Android-15-Emulator getestet; Android 11 bis 14 und echte Telefone wurden nicht ausprobiert.
+
 ## Navigation
 
-Eine untere Leiste mit fünf festen Plätzen: **Live** (das Dashboard, mit einer Schaltfläche für das Cockpit), **Apps**, **Verlauf**, **Warnungen** und **Optionen**. Optionen ist eine Übersicht mit je einer kurzen Seite pro Thema: *Statusleisten-Streifen* (mit der Vorschau fest oben, sodass du jede Änderung sofort siehst; die Kamera hat eine eigene Seite), *Benachrichtigung und Symbole* (ein Symbol, einzelne Symbole oder wechselnd, als eine Auswahl), *Welche Werte*, *Startbildschirm-Widgets*, *Kacheln*, *Thema* (mit Editor für eigene Farben), *Schrift und Größe* (Schrift, Textgröße, Fett), *Berechtigungen* (mit einer Zahl, was noch fehlt), *Updates*, *Einrichtung erneut ausführen* und *Info* (Version, Links, Lizenz). Die Zurück-Taste geht einen Schritt nach oben.
+Eine untere Leiste mit fünf festen Plätzen: **Live** (das Dashboard, mit einer Schaltfläche für das Cockpit), **Apps**, **Verlauf**, **Warnungen** und **Optionen**. Optionen ist eine Übersicht mit je einer kurzen Seite pro Thema: *Statusleisten-Streifen* (mit der Vorschau fest oben, sodass du jede Änderung sofort siehst; die Kamera hat eine eigene Seite), *Benachrichtigung und Symbole* (ein Symbol, einzelne Symbole oder wechselnd, als eine Auswahl), *Welche Werte*, *Startbildschirm-Widgets*, *Kacheln*, *Thema* (mit Editor für eigene Farben), *Schrift und Größe* (Schrift, Textgröße, Fett), *Sprache*, *Berechtigungen* (mit einer Zahl, was noch fehlt), *Updates*, *Einrichtung erneut ausführen* und *Info* (Version, Links, Lizenz). Die Zurück-Taste geht einen Schritt nach oben.
 
 | Live | Optionen | Streifen und Kamera | Benachrichtigung und Symbole |
 |---|---|---|---|
-| ![Live](docs/screenshots/dashboard.png) | ![Optionen](docs/screenshots/widget-tab.png) | ![Streifen und Kamera](docs/screenshots/strip-preview.png) | \1
+| ![Live](docs/screenshots/dashboard.png) | ![Optionen](docs/screenshots/widget-tab.png) | ![Streifen und Kamera](docs/screenshots/strip-preview.png) | ![Benachrichtigung und Symbole](docs/screenshots/notif-page.png) |
+
 | Thema | Thema bearbeiten | Schrift und Größe |
 |---|---|---|
 | ![Thema](docs/screenshots/themes.png) | ![Thema bearbeiten](docs/screenshots/theme-edit.png) | ![Schrift und Größe](docs/screenshots/font-page.png) |
@@ -102,6 +143,7 @@ Widget-Einstellungen (mit dem Grafik-Schalter) und die Schnelleinstellungs-Kache
 
 | Bildschirm | Was er tut | Benötigt |
 |---|---|---|
+| **Apps → Alle Apps** | alle Apps in einer sortierbaren Liste; tippe auf eine für ihre Seite mit Steuerung (siehe *Neu in 0.9*) | Nutzungszugriff; Steuerung: Shizuku |
 | **Apps → Datenverbrauch** | WLAN- und Mobilfunkdaten pro Tag, letzte 7 oder 30 Tage, mit Summe | Nutzungszugriff |
 | **Apps → Datenverkehr pro App** | Download / Upload pro App (heute, 7 oder 30 Tage) | Nutzungszugriff |
 | **Apps → Speicher pro App** | App, Daten und **Cache** pro App, der gesamte Cache, Sortierung nach Größe oder Cache. Tippe auf eine App für die Zahlen und die Wege, den Cache zu leeren: *Alle Caches leeren* (Shizuku leert den Cache aller Apps auf einmal; Apps in Benutzung oder vom System verwaltete behalten manchmal etwas), die Infoseite der App (Speicher → Cache leeren; Android erlaubt einer App sonst nur das Leeren des eigenen Caches) oder die Speichereinstellungen | Nutzungszugriff (alle leeren: Shizuku) |
@@ -109,10 +151,10 @@ Widget-Einstellungen (mit dem Grafik-Schalter) und die Schnelleinstellungs-Kache
 | **Apps → Autostart** | Apps, die sich für `BOOT_COMPLETED` registriert haben (Android hat keine echte Autostart-Liste) | nichts (`QUERY_ALL_PACKAGES` wird bei der Installation gewährt) |
 | **Apps → Prozesse** | laufende Prozesse mit CPU und RAM, alle 3 s. Tippe auf einen für Details (Befehlszeile, wer ihn gestartet hat, Benutzer, Alter, was ihn am Laufen hält, seine Komponenten) und Aktionen: App öffnen (holt sie nach vorn), App-Info, Beenden erzwingen, den Prozess beenden, die Befehlszeile kopieren | Shizuku |
 | **Verlauf** | Minutenmittel von Arbeitsspeicher, Netzwerk, Ping und CPU bis zu 24 h (im Speicher: er baut sich auf, solange die App offen ist oder der Live-Monitor läuft) | nichts |
-| **Warnungen** | Benachrichtigung, wenn Arbeitsspeicher, Speicher, Ping oder Temperatur einen Grenzwert überschreiten (standardmäßig aus, höchstens eine pro 10 min und Wert, benötigt den Live-Monitor) | Benachrichtigungen |
+| **Warnungen** | Benachrichtigung, wenn Arbeitsspeicher, Speicher, Ping oder Temperatur einen Grenzwert überschreiten, oder wenn eine App zu viele Hintergrunddaten, CPU, Arbeitsspeicher oder Akku nutzt; pro Warnung ein Ton nach Wahl (alles standardmäßig aus, benötigt den Live-Monitor) | Benachrichtigungen |
 | **Optionen → Berechtigungen** | eine Karte pro optionaler Berechtigung mit Status und einer Schaltfläche, die genau die richtige Android-Seite öffnet (Benachrichtigungen, über anderen Apps einblenden, Nutzungszugriff, Akku-Optimierung, Shizuku) | - |
 
-Zwei weitere Kacheln: **Verbindung** (WLAN / Mobilfunk, Signal in dBm, Verbindungsgeschwindigkeit, Band) und **Laufzeit**. Alles, was eine Sonderberechtigung braucht, wird dort erklärt, wo es genutzt wird, und verlinkt direkt auf die richtige Einstellungsseite; der Status wird beim Zurückkehren neu gelesen. Nichts verlässt das Gerät.
+Zwei weitere Kacheln: **Verbindung** (WLAN / Mobilfunk, Signal in dBm, Verbindungsgeschwindigkeit, Band) und **Laufzeit**. Alles, was eine Sonderberechtigung braucht, wird dort erklärt, wo es genutzt wird, und verlinkt direkt auf die richtige Einstellungsseite; der Status wird beim Zurückkehren neu gelesen. Nichts verlässt das Gerät, außer du verlangst es (Update-Prüfung, Namen von Verbindungen nachschlagen).
 
 ![Berechtigungen](docs/screenshots/permissions.png)
 
@@ -171,15 +213,23 @@ Optional und standardmäßig aus: *Nach Updates suchen* (Optionen → Updates) f
 
 ![Die Update-Prüfung in vier Zuständen](docs/screenshots/updates.png)
 
+## Wenn etwas schiefgeht: Logs und Absturzberichte
+
+Jeder Fehler landet in `app.log`, und jeder Absturz (ein nicht abgefangener Fehler in irgendeinem Thread, auch im Hintergrunddienst oder Widget) bekommt einen eigenen Bericht `crash-<Datum>-fatal.txt` mit dem vollständigen Stack samt Ursachen, Version, Telefonmodell, Android-Version, Speicher und den letzten Logzeilen (die neuesten 30 bleiben erhalten). Ein Absturz außerhalb von Java (nativ), ein ANR (die App reagierte nicht) und eine App, die Android wegen zu wenig Speicher beendet hat, werden beim nächsten Start aus Androids eigener Verlaufsliste übernommen. Die Mess-Threads starten sich nach einem Fehler selbst neu, statt die App abstürzen zu lassen. Beim nächsten Start meldet ein Fenster, dass die App abgestürzt ist, mit einer Schaltfläche zum Bericht.
+
+Lies sie in der App: *Optionen → Logs und Absturzberichte* (auch unter *Über*): eine Datei öffnen, kopieren, teilen (Mail, Chat), alles als eine Zip teilen, die Zip an einem Ort deiner Wahl speichern, einen kurzen Diagnosetext kopieren oder die Absturzberichte löschen. Außerhalb der App liegen dieselben Dateien in `Android/data/com.ericbruggema.taskbarstatsmobile/files/logs` (per USB oder `adb pull`). Es wird nie etwas gesendet, außer du teilst es selbst.
+
+![Seite Logs und Absturzberichte](docs/screenshots/logs.png)
+
 ## Sprachen
 
-Englisch, Niederländisch und Deutsch (`res/values*/strings.xml`), je nach Systemsprache (App-Sprache ab Android 13).
+Englisch, Niederländisch, Deutsch und Arabisch (`res/values*/strings.xml`). Die App folgt der Sprache des Telefons, oder du wählst eine unter *Optionen → Sprache*. Bei Arabisch wird das ganze Layout gespiegelt.
 
-## CPU % mit Shizuku
+## Shizuku (CPU % und App-Steuerung)
 
 1. Installiere die Shizuku-App und starte sie (Android 11+: Drahtloses Debugging, kein PC nötig; oder `adb`).
-2. Öffne TaskBarStatsMobile; die CPU-Kachel sagt, was fehlt. Tippe auf **Shizuku-Zugriff erlauben** und bestätige die Frage von Shizuku.
-3. TaskBarStatsMobile startet über Shizuku einen winzigen `UserService` (Shell-Rechte), der `/proc/stat` für ihn liest.
+2. Öffne TaskBarStats for Android; die CPU-Kachel sagt, was fehlt. Tippe auf **Shizuku-Zugriff erlauben** und bestätige die Frage von Shizuku.
+3. TaskBarStats for Android startet über Shizuku einen winzigen `UserService` (Shell-Rechte), der `/proc/stat` für ihn liest. Derselbe Dienst übernimmt die App-Steuerung mit Androids eigenen Befehlen `cmd`, `dumpsys` und `am`.
 
 Shizuku muss nach einem Neustart erneut gestartet werden (außer ab Android 13 mit seinem Autostart im vertrauten WLAN).
 `dumpsys cpuinfo` mit der `DUMP`-Berechtigung wurde versucht und funktioniert **nicht**: Der Dienst ist für normale Apps unsichtbar (SELinux).
@@ -216,11 +266,16 @@ local.properties (mit `sdk.dir`) steht in der .gitignore. Nur auf einem Android-
 | `Themes.kt`, `Fmt.kt` | Paletten und Import von Windows-Themen; Zahlenformatierung |
 | `ShizukuCpu.kt`, `aidl/IStatsService.aidl` | optionale CPU-Quelle und Prozessliste (`top`) über Shizukus `UserService` |
 | `AppData.kt` | Nutzungszugriff, Datenverbrauch, Datenverkehr / Speicher / Bildschirmzeit pro App, Autostart-Liste, Prozess-Parsing |
-| `Alerts.kt` | Schwellenwert-Benachrichtigungen |
+| `Alerts.kt`, `AppAlerts.kt`, `AlertSounds.kt` | Schwellenwert-Benachrichtigungen, Warnungen und Datenlimits pro App, ein Benachrichtigungskanal pro Ton |
+| `AppList.kt`, `AppPage.kt` | die Liste aller Apps und die Seite einer App |
+| `AppUsage.kt` | Daten pro App, Akkuschätzungen, offene Verbindungen, Dienste |
+| `Firewall.kt` | welche Apps in welchem Netz gesperrt sind, und das nach einem Netzwechsel erneut setzen |
+| `Lang.kt` | die Sprachwahl |
 | `StatusItems.kt`, `Setup.kt` | die gewählten Statusleisten-Einträge (Symbole zeichnen, Werte) und der Einrichtungsbildschirm beim ersten Start |
 | `Tabs2.kt` | die Tabs Apps, Verlauf, Warnungen und Berechtigungen |
+| `AppLog.kt`, `LogsPage.kt` | die Logdatei, Absturzberichte (Fangnetz für nicht abgefangene Fehler, Androids Exit-Verlauf) und die Seite zum Lesen, Kopieren, Teilen und Speichern |
 | `SettingsPages.kt` | die Übersicht Optionen und ihre Seiten (Streifen, Kamera, Benachrichtigung und Symbole, Werte, Widgets, Thema, Updates) |
 
 ## Noch nicht erledigt
 
-Dauerhafter Verlauf (er liegt nur im Speicher), die Play-Store-Grafiken und eine Prüfung auf echter Hardware (alles wurde auf einem Android-15-Emulator getestet).
+Dauerhafter Verlauf (er liegt nur im Speicher), die Play-Store-Grafiken, eine Prüfung des arabischen Textes und ein Test auf echter Hardware und älteren Android-Versionen (alles wurde auf einem Android-15-Emulator getestet).

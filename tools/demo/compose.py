@@ -54,13 +54,13 @@ def with_logo(name, lines, logo_y=380):
     im.alpha_composite(lg, ((W - 200) // 2, logo_y)); im.convert("RGB").save(f"{A}/card_{name}.png")
 
 D.logo("logo")
-with_logo("intro", [("", 40, WHITE, False), ("TaskBarStats", 108, WHITE, True), ("Mobile", 108, ACC, True),
+with_logo("intro", [("", 40, WHITE, False), ("TaskBarStats", 108, WHITE, True), ("for Android", 108, ACC, True),
                     ("Your phone's vital signs.", 46, WHITE, False), ("Always in view.", 46, GRN, True)], 330)
-with_logo("outro", [("", 40, WHITE, False), ("TaskBarStatsMobile", 72, WHITE, True),
+with_logo("outro", [("", 40, WHITE, False), ("TaskBarStats for Android", 72, WHITE, True),
                     ("Open source  \u00B7  No ads  \u00B7  No tracking", 36, GRN, True),
                     ("Everything stays on your phone.", 34, DIM, False),
                     ("Status bar \u00B7 Dashboard \u00B7 Cockpit \u00B7 Widgets \u00B7 Quick Settings \u00B7 Lock screen \u00B7 Themes \u00B7 Alerts", 30, DIM, False),
-                    ("github.com/ericbruggema/TaskBarStatsMobile", 40, ACC, True)], 280)
+                    ("github.com/ericbruggema/TaskBarStats-for-Android", 40, ACC, True)], 280)
 
 # ---------- stukken ----------
 def run(args):

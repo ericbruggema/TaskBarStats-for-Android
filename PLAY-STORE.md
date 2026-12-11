@@ -1,12 +1,12 @@
 # Play Store listing (draft)
 
-**App name:** TaskBarStatsMobile (max 30 chars). Package name: `com.ericbruggema.taskbarstatsmobile` (permanent once uploaded).
+**App name:** TaskBarStats for Android (max 30 chars). Package name: `com.ericbruggema.taskbarstatsmobile` (permanent once uploaded).
 
 **Short description (max 80):**
 Live memory, network, storage and ping in your status bar, widget and lock screen.
 
 **Full description:**
-TaskBarStatsMobile shows what your phone is doing, at a glance: memory, network speed, storage, ping and temperature.
+TaskBarStats for Android shows what your phone is doing, at a glance: memory, network speed, storage, ping and temperature.
 
 - Tiny figures in the status bar, next to the clock and system icons
 - Home-screen widget with its own cells and opacity per widget
@@ -21,7 +21,7 @@ TaskBarStatsMobile shows what your phone is doing, at a glance: memory, network 
 
 The battery is left out on purpose: Android already shows it.
 
-**Category:** Tools. **Contact / source:** https://github.com/ericbruggema/TaskBarStatsMobile (MIT)
+**Category:** Tools. **Contact / source:** https://github.com/ericbruggema/TaskBarStats-for-Android (MIT)
 
 ## Data safety / policy notes
 - No data is collected or shared. The only network use is a TCP connect to 1.1.1.1:443 for the ping figure.
@@ -30,7 +30,7 @@ The battery is left out on purpose: Android already shows it.
 - Not yet made: feature graphic (1024x500), 512x512 icon PNG (the app icon is a vector), Screenshots: `docs/screenshots/`.
 - Upload `app-release.aab` and enrol in Play App Signing; the local keystore then becomes the upload key.
 
-**Privacy policy URL:** https://github.com/ericbruggema/TaskBarStatsMobile/blob/main/PRIVACY.md
+**Privacy policy URL:** https://github.com/ericbruggema/TaskBarStats-for-Android/blob/main/PRIVACY.md
 
 ## Dutch listing (Nederlands)
 
@@ -38,7 +38,7 @@ The battery is left out on purpose: Android already shows it.
 Live geheugen, netwerk, opslag en ping in je statusbalk, widget en vergrendelscherm.
 
 **Volledige beschrijving:**
-TaskBarStatsMobile laat in één oogopslag zien wat je telefoon doet: geheugen, netwerksnelheid, opslag, ping en temperatuur.
+TaskBarStats for Android laat in één oogopslag zien wat je telefoon doet: geheugen, netwerksnelheid, opslag, ping en temperatuur.
 
 - Kleine cijfers in de statusbalk, naast de klok en de systeemiconen
 - Widgets op het beginscherm in zes formaten, elk met eigen cellen, grafieken en dekking
@@ -59,7 +59,7 @@ De batterij is bewust weggelaten: Android toont die al.
 Arbeitsspeicher, Netzwerk, Speicher und Ping live in Statusleiste, Widget und Sperrbildschirm.
 
 **Vollständige Beschreibung:**
-TaskBarStatsMobile zeigt auf einen Blick, was dein Telefon gerade tut: Arbeitsspeicher, Netzwerkgeschwindigkeit, Speicher, Ping und Temperatur.
+TaskBarStats for Android zeigt auf einen Blick, was dein Telefon gerade tut: Arbeitsspeicher, Netzwerkgeschwindigkeit, Speicher, Ping und Temperatur.
 
 - Winzige Zahlen in der Statusleiste, neben Uhr und Systemsymbolen
 - Widgets für den Startbildschirm in sechs Größen, jedes mit eigenen Zellen, Grafiken und Deckkraft

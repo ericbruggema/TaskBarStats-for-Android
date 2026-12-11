@@ -20,7 +20,7 @@ import java.net.URL
  * Uit als de app uit de Play Store komt (die werkt zichzelf bij).
  */
 object UpdateChecker {
-    private const val API = "https://api.github.com/repos/ericbruggema/TaskBarStatsMobile/releases/latest"
+    private const val API = "https://api.github.com/repos/ericbruggema/TaskBarStats-for-Android/releases/latest"
     private const val DAY = 24L * 3600 * 1000
     private const val CHANNEL = "updates"
     private const val NOTE_ID = 2
@@ -34,11 +34,11 @@ object UpdateChecker {
         val src = if (android.os.Build.VERSION.SDK_INT >= 30) pm.getInstallSourceInfo(ctx.packageName).installingPackageName
         else @Suppress("DEPRECATION") pm.getInstallerPackageName(ctx.packageName)
         src == "com.android.vending"
-    } catch (_: Exception) { false }
+    } catch (ex: Exception) { AppLog.swallow("update", ex); false }
 
     fun enabled(ctx: Context) = prefs(ctx).getBoolean("update_check", false) && !fromPlay(ctx)
 
-    fun current(ctx: Context): String = try { ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName ?: "0" } catch (_: Exception) { "0" }
+    fun current(ctx: Context): String = try { ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName ?: "0" } catch (ex: Exception) { AppLog.swallow("update", ex); "0" }
 
     /** Is `a` nieuwer dan `b`? Vergelijkt de getallen in "v0.4.1" een voor een. */
     fun newer(a: String, b: String): Boolean {
@@ -57,12 +57,12 @@ object UpdateChecker {
         val c = URL(url).openConnection() as HttpURLConnection
         c.connectTimeout = 8000; c.readTimeout = 8000
         c.setRequestProperty("Accept", "application/vnd.github+json")
-        c.setRequestProperty("User-Agent", "TaskBarStatsMobile/" + current(ctx))
+        c.setRequestProperty("User-Agent", "TaskBarStats-Android/" + current(ctx))
         val j = JSONObject(c.inputStream.bufferedReader().use { it.readText() })
         var apk: String? = null
         j.optJSONArray("assets")?.let { a -> for (i in 0 until a.length()) a.getJSONObject(i).let { if (it.optString("name").endsWith(".apk")) apk = it.optString("browser_download_url") } }
         Info(j.getString("tag_name"), j.optString("html_url"), apk)
-    } catch (_: Exception) { null }
+    } catch (ex: Exception) { AppLog.swallow("update", ex); null }
 
     private val main = Handler(Looper.getMainLooper())
 
@@ -119,7 +119,7 @@ object UpdateChecker {
         }
         toast(app, R.string.update_downloading)
         Thread {
-            val file = try { download(app, apk) } catch (_: Exception) { null }
+            val file = try { download(app, apk) } catch (ex: Exception) { AppLog.swallow("update", ex); null }
             if (file == null || !verify(app, file, i.version)) { file?.delete(); toast(app, R.string.update_bad); main.post { openInBrowser(app, i) }; return@Thread }
             main.post {
                 val uri = androidx.core.content.FileProvider.getUriForFile(app, app.packageName + ".files", file)
@@ -134,7 +134,7 @@ object UpdateChecker {
         val file = java.io.File(dir, "update.apk")
         val c = URL(url).openConnection() as HttpURLConnection   // volgt de GitHub-doorverwijzing (https naar https)
         c.connectTimeout = 10_000; c.readTimeout = 20_000
-        c.setRequestProperty("User-Agent", "TaskBarStatsMobile/" + current(ctx))
+        c.setRequestProperty("User-Agent", "TaskBarStats-Android/" + current(ctx))
         c.inputStream.use { inp -> file.outputStream().use { inp.copyTo(it) } }
         return file
     }
@@ -151,7 +151,7 @@ object UpdateChecker {
             arch != null && arch.packageName == ctx.packageName && newer(arch.versionName ?: "0", current(ctx)) &&
                 newer(version, current(ctx)) && sigs(arch) == sigs(mine)
         }
-    } catch (_: Exception) { false }
+    } catch (ex: Exception) { AppLog.swallow("update", ex); false }
 
     /** Eenmalige melding (vanuit de live monitor) als de app niet open is. */
     fun notify(ctx: Context, i: Info) {

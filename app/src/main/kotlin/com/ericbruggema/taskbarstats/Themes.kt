@@ -81,7 +81,7 @@ object Themes {
         val o = JSONObject(json)
         fun c(key: String) = Color.parseColor(o.getString(key))
         Palette(o.optString("Name", "Imported").ifBlank { "Imported" }, c("TextColor"), c("BackgroundColor"), c("AccentColor"), c("WarnColor"))
-    } catch (_: Exception) { null }
+    } catch (ex: Exception) { AppLog.swallow("themes", ex); null }
 
     /** Mengt twee kleuren (0 = a, 1 = b). */
     fun mix(a: Int, b: Int, t: Float) = androidx.core.graphics.ColorUtils.blendARGB(a, b, t)

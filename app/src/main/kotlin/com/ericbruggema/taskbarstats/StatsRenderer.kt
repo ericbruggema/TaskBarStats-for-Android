@@ -61,10 +61,10 @@ object StatsRenderer {
             "cpu" to Cell("CPU", s.cpuPercent?.let { Fmt.percent(it) } ?: "\u2014", "", CPU, s.cpuHist, 100f),
             "disk" to Cell("DISK", Fmt.percent(s.storagePercent), Fmt.bytes(s.storageTotal - s.storageUsed) + " " + freeWord, DISK, emptyList(), null, s.storagePercent / 100f),
             "data" to Cell("DATA", s.dataWifi?.let { "Wi-Fi " + Fmt.bytes(it) } ?: "\u2014", s.dataMobile?.let { dataWord + " " + Fmt.bytes(it) } ?: "", NET, emptyList(), null),
-            "temp" to Cell("TEMP", s.tempC?.let { String.format("%.0f \u00B0C", it) } ?: "\u2014", "", TEMP, s.tempHist, null),
+            "temp" to Cell("TEMP", s.tempC?.let { Fmt.temp(it) } ?: "\u2014", "", TEMP, s.tempHist, null),
             "conn" to Cell("LINK", connWords.getOrElse(s.netKind) { connWords[0] }, connDetail(s), NET, emptyList(), null),
             "uptime" to Cell("UPTIME", uptimeText(s.uptimeMs), "", MEM, emptyList(), null),
-            "ping" to Cell("PING", s.pingMs?.let { "$it ms" } ?: "\u2014", s.tempC?.let { String.format("%.0f \u00B0C", it) } ?: "", PING, s.pingHist, null),
+            "ping" to Cell("PING", s.pingMs?.let { Fmt.ms(it) } ?: "\u2014", s.tempC?.let { Fmt.temp(it) } ?: "", PING, s.pingHist, null),
         )
         val cells = all.filterKeys { it in opts.cells }.values.toList().ifEmpty { listOf(all.getValue("mem")) }
         // hoge widgets (en vier of meer onderdelen) krijgen twee rijen

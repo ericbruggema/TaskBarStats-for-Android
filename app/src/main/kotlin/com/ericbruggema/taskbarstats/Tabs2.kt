@@ -9,12 +9,17 @@ import android.os.Build
 import android.os.PowerManager
 import android.provider.Settings
 import androidx.activity.ComponentActivity
+import android.media.RingtoneManager
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -39,6 +44,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -76,19 +84,20 @@ internal fun Chips(labels: List<String>, sel: Int, onSel: (Int) -> Unit) {
 }
 
 @Composable
-private fun H(text: String) = Text(text, color = Fg, fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
+internal fun H(text: String) = Text(text, color = Fg, fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
 
 @Composable
-private fun Hint(text: String) = Text(text, color = Dim, fontSize = 14.sp)
+internal fun Hint(text: String) = Text(text, color = Dim, fontSize = 14.sp)
 
 @Composable
-private fun Btn(text: String, accent: Boolean = true, onClick: () -> Unit) = Button(
+internal fun Btn(text: String, accent: Boolean = true, onClick: () -> Unit) = Button(
     onClick = onClick,
-    colors = ButtonDefaults.buttonColors(containerColor = if (accent) CMem else Card, contentColor = if (accent) Bg else Fg),
+    // de tweede soort knop is een doorschijnende tint, zodat hij ook op een kaart zichtbaar is
+    colors = ButtonDefaults.buttonColors(containerColor = if (accent) CMem else Fg.copy(alpha = 0.12f), contentColor = if (accent) Bg else Fg),
 ) { Text(text) }
 
 @Composable
-private fun TwoCol(left: String, right: String, sub: String? = null, onClick: (() -> Unit)? = null) {
+internal fun TwoCol(left: String, right: String, sub: String? = null, onClick: (() -> Unit)? = null) {
     Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Card)
         .then(if (onClick != null) Modifier.clickable { onClick() } else Modifier).padding(horizontal = 14.dp, vertical = 10.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -100,7 +109,7 @@ private fun TwoCol(left: String, right: String, sub: String? = null, onClick: ((
 }
 
 @Composable
-private fun BarRow(left: String, right: String, frac: Float, color: Color, sub: String? = null, onClick: (() -> Unit)? = null) {
+internal fun BarRow(left: String, right: String, frac: Float, color: Color, sub: String? = null, onClick: (() -> Unit)? = null) {
     Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Card)
         .then(if (onClick != null) Modifier.clickable { onClick() } else Modifier).padding(horizontal = 14.dp, vertical = 10.dp)) {
         Row(Modifier.fillMaxWidth()) {
@@ -108,16 +117,24 @@ private fun BarRow(left: String, right: String, frac: Float, color: Color, sub: 
             Text(right, color = Dim, fontSize = 14.sp, modifier = Modifier.padding(start = 8.dp))
         }
         if (sub != null) Text(sub, color = Dim, fontSize = 12.sp, maxLines = 1)
-        Canvas(Modifier.padding(top = 6.dp).fillMaxWidth().height(6.dp)) {
-            drawRoundRect(Fg.copy(alpha = 0.15f), cornerRadius = CornerRadius(size.height / 2))
-            drawRoundRect(color, size = Size(size.width * frac.coerceIn(0f, 1f), size.height), cornerRadius = CornerRadius(size.height / 2))
-        }
+        Bar(frac, color)
+    }
+}
+
+/** Balkje; vult in rechts-naar-links-talen vanaf rechts. */
+@Composable
+internal fun Bar(frac: Float, color: Color) {
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    Canvas(Modifier.padding(top = 6.dp).fillMaxWidth().height(6.dp)) {
+        val w = size.width * (if (frac.isNaN()) 0f else frac.coerceIn(0f, 1f))
+        drawRoundRect(Fg.copy(alpha = 0.15f), cornerRadius = CornerRadius(size.height / 2))
+        drawRoundRect(color, topLeft = Offset(if (rtl) size.width - w else 0f, 0f), size = Size(w, size.height), cornerRadius = CornerRadius(size.height / 2))
     }
 }
 
 /** Kaart die uitlegt welke toestemming ontbreekt en de gebruiker er met één tik naartoe brengt. */
 @Composable
-private fun NeedCard(title: String, text: String, button: String, onClick: () -> Unit) {
+internal fun NeedCard(title: String, text: String, button: String, onClick: () -> Unit) {
     Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Card).padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(title, color = Warn, fontWeight = FontWeight.Bold, fontSize = 14.sp)
         Text(text, color = Fg, fontSize = 14.sp)
@@ -125,12 +142,12 @@ private fun NeedCard(title: String, text: String, button: String, onClick: () ->
     }
 }
 
-private class Holder<T>(val value: T)
+internal class Holder<T>(val value: T)
 
 /** Laadt gegevens op een achtergrondthread (opnieuw na terugkeer uit Instellingen); [every] > 0 ververst periodiek. */
 @Composable
 @Suppress("ProduceStateDoesNotAssignValue") // valse melding: de waarde wordt in de lus gezet
-private fun <T> Loaded(key: Any, every: Long = 0, load: (Context) -> T, initial: T? = null, content: @Composable (T) -> Unit) {
+internal fun <T> Loaded(key: Any, every: Long = 0, load: (Context) -> T, initial: T? = null, content: @Composable (T) -> Unit) {
     val ctx = LocalContext.current
     val h by produceState<Holder<T>?>(null, key, resumeTick) {
         value = initial?.let { Holder(it) }
@@ -144,7 +161,7 @@ private fun <T> Loaded(key: Any, every: Long = 0, load: (Context) -> T, initial:
     if (v == null) Hint(stringResource(R.string.loading)) else content(v.value)
 }
 
-private fun fmtDur(ms: Long): String { val m = ms / 60_000; return if (m >= 60) "${m / 60} h ${m % 60} min" else "$m min" }
+internal fun fmtDur(ms: Long): String { val m = ms / 60_000; return if (m >= 60) "${m / 60} h ${m % 60} min" else "$m min" }
 
 // ---------- Apps ----------
 
@@ -159,10 +176,10 @@ internal fun AppsTab() {
     var storageSel by remember { mutableStateOf<AppData.Sized?>(null) }
     var procSel by remember { mutableStateOf<AppData.Proc?>(null) }
     var sys by remember { mutableStateOf(false) }
-    val names = listOf(R.string.apps_data, R.string.apps_traffic, R.string.apps_storage, R.string.apps_usage, R.string.apps_autostart, R.string.apps_procs)
+    val names = listOf(R.string.apps_all, R.string.apps_data, R.string.apps_traffic, R.string.apps_storage, R.string.apps_usage, R.string.apps_autostart, R.string.apps_procs)
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = PAGE_BOTTOM), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Chips(names.map { stringResource(it) }, sec) { sec = it }
-        val needsAccess = sec in 0..3
+        val needsAccess = sec in 1..4
         if (needsAccess && !AppData.hasUsageAccess(ctx)) {
             @Suppress("UNUSED_EXPRESSION") resumeTick
             NeedCard(stringResource(R.string.perm_usage_name), stringResource(R.string.need_usage), stringResource(R.string.btn_open_settings)) {
@@ -170,11 +187,12 @@ internal fun AppsTab() {
             }
             return@Column
         }
-        if (sec == 1 || sec == 3) Chips(
+        if (sec == 2 || sec == 4) Chips(
             listOf(stringResource(R.string.range_today), stringResource(R.string.range_7), stringResource(R.string.range_30)),
             when (days) { 1 -> 0; 7 -> 1; else -> 2 }) { days = listOf(1, 7, 30)[it] }
         when (sec) {
-            0 -> Loaded("data$dataDays", 0, { AppData.daily(it, dataDays) }) { rows ->
+            0 -> AllApps()
+            1 -> Loaded("data$dataDays", 0, { AppData.daily(it, dataDays) }) { rows ->
                 val fmt = SimpleDateFormat("EEE d MMM", Locale.getDefault())
                 Chips(listOf(stringResource(R.string.range_7), stringResource(R.string.range_30)), if (dataDays == 7) 0 else 1) { dataDays = if (it == 0) 7 else 30 }
                 H(stringResource(R.string.apps_data)); Hint(stringResource(R.string.data_hint))
@@ -182,13 +200,13 @@ internal fun AppsTab() {
                 for (d in rows) TwoCol(fmt.format(Date(d.start)),
                     "Wi-Fi ${Fmt.bytes(d.wifi)}  ·  ${stringResource(R.string.mobile_word)} ${Fmt.bytes(d.mobile)}")
             }
-            1 -> Loaded("traffic$days", 0, { AppData.traffic(it, days) }) { rows ->
+            2 -> Loaded("traffic$days", 0, { AppData.traffic(it, days) }) { rows ->
                 H(stringResource(R.string.apps_traffic))
                 if (rows.isEmpty()) Hint(stringResource(R.string.empty_list))
                 val max = rows.maxOfOrNull { it.total }?.toFloat() ?: 1f
-                for (r in rows) BarRow(r.label, "↓ ${Fmt.bytes(r.rx)}  ↑ ${Fmt.bytes(r.tx)}", r.total / max, CNet)
+                for (r in rows) BarRow(r.label, "↓ ${Fmt.bytes(r.rx)}  ↑ ${Fmt.bytes(r.tx)}", r.total / max, CNet, onClick = r.pkg?.let { p -> { appPage = p } })
             }
-            2 -> Loaded("storage$reload", 0, { AppData.storage(it) }, initial = AppData.lastStorage) { rows ->
+            3 -> Loaded("storage$reload", 0, { AppData.storage(it) }, initial = AppData.lastStorage) { rows ->
                 H(stringResource(R.string.apps_storage)); Hint(stringResource(R.string.storage_hint))
                 val totalCache = rows.sumOf { it.cache }
                 Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Card).padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -217,16 +235,16 @@ internal fun AppsTab() {
                     sub = "${stringResource(R.string.stor_app)} ${Fmt.bytes(r.app)}  \u00B7  ${stringResource(R.string.stor_data)} ${Fmt.bytes(r.data)}  \u00B7  ${stringResource(R.string.stor_cache)} ${Fmt.bytes(r.cache)}",
                 ) { storageSel = r }
             }
-            3 -> Loaded("usage$days", 0, { AppData.mostUsed(it, days) }) { rows ->
+            4 -> Loaded("usage$days", 0, { AppData.mostUsed(it, days) }) { rows ->
                 H(stringResource(R.string.apps_usage))
                 if (rows.isEmpty()) Hint(stringResource(R.string.empty_list))
                 val max = rows.maxOfOrNull { it.ms }?.toFloat() ?: 1f
-                for (r in rows) BarRow(r.label, fmtDur(r.ms), r.ms / max, CMem)
+                for (r in rows.take(25)) BarRow(r.label, fmtDur(r.ms), r.ms / max, CMem) { appPage = r.pkg }
             }
-            4 -> Loaded("auto", 0, { AppData.autostart(it) }) { rows ->
+            5 -> Loaded("auto", 0, { AppData.autostart(it) }) { rows ->
                 H(stringResource(R.string.apps_autostart)); Hint(stringResource(R.string.autostart_hint))
                 Chips(listOf(stringResource(R.string.autostart_user), stringResource(R.string.autostart_all)), if (sys) 1 else 0) { sys = it == 1 }
-                for (r in rows.filter { sys || !it.system }) TwoCol(r.label, if (r.system) stringResource(R.string.system_word) else "", r.pkg)
+                for (r in rows.filter { sys || !it.system }) TwoCol(r.label, if (r.system) stringResource(R.string.system_word) else "", r.pkg) { appPage = r.pkg }
             }
             else -> {
                 H(stringResource(R.string.apps_procs)); Hint(stringResource(R.string.procs_hint))
@@ -284,7 +302,7 @@ internal fun HistoryTab() {
         HistTile(stringResource(R.string.memory), m.mem.lastOrNull()?.let { Fmt.percent(it) } ?: "—", sub, CMem, m.mem, 100f)
         HistTile("↓ " + stringResource(R.string.download), m.rx.lastOrNull()?.let { Fmt.rate(it) } ?: "—", sub, CNet, m.rx, null)
         HistTile("↑ " + stringResource(R.string.upload), m.tx.lastOrNull()?.let { Fmt.rate(it) } ?: "—", sub, CUp, m.tx, null)
-        HistTile(stringResource(R.string.ping), m.ping.lastOrNull()?.let { "${it.toInt()} ms" } ?: "—", sub, CPing, m.ping, null)
+        HistTile(stringResource(R.string.ping), m.ping.lastOrNull()?.let { Fmt.ms(it.toInt()) } ?: "—", sub, CPing, m.ping, null)
         if (m.cpu.isNotEmpty()) HistTile(stringResource(R.string.cpu), Fmt.percent(m.cpu.last()), sub, CCpu, m.cpu, 100f)
     }
 }
@@ -305,32 +323,98 @@ internal fun AlertsTab() {
             NeedCard(stringResource(R.string.perm_notif_name), stringResource(R.string.alerts_notif_off), stringResource(R.string.btn_open_settings)) {
                 ctx.startActivity(notificationSettings(ctx))
             }
-        for (r in Alerts.rules) {
-            var on by remember { mutableStateOf(Alerts.enabled(ctx, r)) }
-            var v by remember { mutableIntStateOf(Alerts.threshold(ctx, r)) }
-            Row(
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Card).padding(horizontal = 12.dp, vertical = 6.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Switch(
-                    checked = on, onCheckedChange = { on = it; Alerts.setEnabled(ctx, r, it) },
-                    colors = SwitchDefaults.colors(checkedTrackColor = CMem, checkedThumbColor = Bg),
-                )
-                Column(Modifier.padding(start = 12.dp).weight(1f)) {
-                    Text(stringResource(r.label), color = if (on) Fg else Dim, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-                    Text("$v${r.unit}", color = Dim, fontSize = 14.sp)
-                    // voorbeeld van wat je te zien krijgt zodra de waarde de grens passeert
-                    Text(stringResource(R.string.alerts_example, stringResource(r.message, v + r.step, v)), color = Dim, fontSize = 12.sp)
-                }
-                for ((label, d) in listOf("−" to -r.step, "+" to r.step)) Text(
-                    label, color = Fg, fontSize = 20.sp,
-                    modifier = Modifier.clip(RoundedCornerShape(50)).clickable {
-                        v = (v + d).coerceIn(r.min, r.max); Alerts.setThreshold(ctx, r, v)
-                    }.padding(horizontal = 16.dp, vertical = 8.dp),
-                )
-            }
-        }
+        for (r in Alerts.rules.filter { !it.perApp }) AlertCard(r)
+        H(stringResource(R.string.alerts_apps_title)); Hint(stringResource(R.string.alerts_apps_hint))
+        for (r in Alerts.rules.filter { it.perApp }) AlertCard(r)
+        AppLimits()
         Hint(stringResource(R.string.alerts_service_note))
+    }
+}
+
+@Composable
+private fun AlertCard(r: Alerts.Rule) {
+    val ctx = LocalContext.current
+    var on by remember { mutableStateOf(Alerts.enabled(ctx, r)) }
+    var v by remember { mutableIntStateOf(Alerts.threshold(ctx, r)) }
+    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Card).padding(horizontal = 12.dp, vertical = 6.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Switch(
+                checked = on, onCheckedChange = { on = it; Alerts.setEnabled(ctx, r, it); if (it && !MonitorService.running) MonitorService.start(ctx) },
+                colors = SwitchDefaults.colors(checkedTrackColor = CMem, checkedThumbColor = Bg),
+            )
+            Column(Modifier.padding(start = 12.dp).weight(1f)) {
+                Text(stringResource(r.label), color = if (on) Fg else Dim, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                Text(Fmt.ltr("$v${r.unit}"), color = Dim, fontSize = 14.sp)
+                // voorbeeld van wat je te zien krijgt zodra de waarde de grens passeert
+                val example = if (r.perApp) stringResource(r.message, stringResource(R.string.alerts_example_app), v + r.step) else stringResource(r.message, v + r.step, v)
+                Text(stringResource(R.string.alerts_example, example), color = Dim, fontSize = 12.sp)
+            }
+            for ((label, d) in listOf("−" to -r.step, "+" to r.step)) Text(
+                label, color = Fg, fontSize = 20.sp,
+                modifier = Modifier.clip(RoundedCornerShape(50)).clickable {
+                    v = (v + d).coerceIn(r.min, r.max); Alerts.setThreshold(ctx, r, v)
+                }.padding(horizontal = 14.dp, vertical = 8.dp),
+            )
+        }
+        if (on) SoundRow(r.key)
+    }
+}
+
+/** Geluid van één soort melding: standaard, stil, een systeemgeluid of een eigen bestand, plus een testknop. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun SoundRow(kind: String) {
+    val ctx = LocalContext.current
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    var open by remember { mutableStateOf(false) }
+    var changed by remember { mutableIntStateOf(0) }
+    val title = remember(changed) { AlertSounds.title(ctx, kind) }
+    fun choose(value: String) { AlertSounds.set(ctx, kind, value); changed++; open = false }
+    val pickSystem = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        if (result.resultCode != android.app.Activity.RESULT_OK) return@rememberLauncherForActivityResult
+        @Suppress("DEPRECATION")
+        val uri = result.data?.getParcelableExtra<Uri>(RingtoneManager.EXTRA_RINGTONE_PICKED_URI)
+        choose(uri?.toString() ?: AlertSounds.SILENT)
+    }
+    val pickFile = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) scope.launch {
+            val own = withContext(Dispatchers.IO) { AlertSounds.import(ctx, uri) }
+            if (own != null) choose(own) else android.widget.Toast.makeText(ctx, R.string.sound_failed, android.widget.Toast.LENGTH_LONG).show()
+        }
+    }
+    Text(
+        "♪  " + stringResource(R.string.alert_sound) + ": " + title + "  ›", color = CMem, fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
+        modifier = Modifier.clickable { open = !open }.padding(vertical = 6.dp),
+    )
+    // knoppen lopen door op een volgende regel, zodat ook "Eigen bestand" en "Testen" meteen zichtbaar zijn
+    if (open) FlowRow(Modifier.padding(bottom = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Btn(stringResource(R.string.sound_default), accent = false) { choose(AlertSounds.DEFAULT) }
+        Btn(stringResource(R.string.sound_silent), accent = false) { choose(AlertSounds.SILENT) }
+        Btn(stringResource(R.string.sound_system), accent = false) {
+            pickSystem.launch(Intent(RingtoneManager.ACTION_RINGTONE_PICKER)
+                .putExtra(RingtoneManager.EXTRA_RINGTONE_TYPE, RingtoneManager.TYPE_NOTIFICATION or RingtoneManager.TYPE_ALARM)
+                .putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_DEFAULT, false))
+        }
+        if (AlertSounds.canImport) Btn(stringResource(R.string.sound_file), accent = false) { pickFile.launch(arrayOf("audio/*")) }
+        Btn(stringResource(R.string.sound_test)) { Alerts.post(ctx, kind, 99, Alerts.name(ctx, kind)) }
+    }
+}
+
+/** De ingestelde datalimieten per app; instellen doe je op de pagina van de app. */
+@Composable
+private fun AppLimits() {
+    val ctx = LocalContext.current
+    var changed by remember { mutableIntStateOf(0) }
+    val limits = remember(changed, resumeTick) { AppAlerts.limits(ctx) }
+    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Card).padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(stringResource(R.string.alert_applimits), color = Fg, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+        if (limits.isEmpty()) Text(stringResource(R.string.alert_applimits_none), color = Dim, fontSize = 13.sp)
+        for ((pkg, mb) in limits.entries.sortedBy { it.key }) Row(verticalAlignment = Alignment.CenterVertically) {
+            val name = remember(pkg) { try { appLabel(ctx, ctx.packageManager.getApplicationInfo(pkg, 0)) } catch (_: Exception) { pkg } }
+            Text("$name  ·  $mb MB", color = Fg, fontSize = 14.sp, modifier = Modifier.weight(1f).clickable { appPage = pkg }.padding(vertical = 8.dp))
+            Text("✕", color = Dim, fontSize = 18.sp, modifier = Modifier.clip(RoundedCornerShape(50)).clickable { AppAlerts.setLimit(ctx, pkg, 0); changed++ }.padding(horizontal = 12.dp, vertical = 6.dp))
+        }
+        if (limits.isNotEmpty()) SoundRow("applimit")
     }
 }
 

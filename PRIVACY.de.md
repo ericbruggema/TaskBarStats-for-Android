@@ -1,11 +1,11 @@
-# Datenschutzerklärung: TaskBarStatsMobile
+# Datenschutzerklärung: TaskBarStats for Android
 
 [English](PRIVACY.md) · [Nederlands](PRIVACY.nl.md) · **Deutsch**
 
-_Zuletzt aktualisiert: 15. November 2026_
+_Zuletzt aktualisiert: 10. Dezember 2026_
 
-TaskBarStatsMobile zeigt Live-Statistiken deines eigenen Telefons. Die App ist Open Source (MIT):
-https://github.com/ericbruggema/TaskBarStatsMobile
+TaskBarStats for Android zeigt Live-Statistiken deines eigenen Telefons. Die App ist Open Source (MIT):
+https://github.com/ericbruggema/TaskBarStats-for-Android
 
 ## Kurz gesagt
 
@@ -21,7 +21,9 @@ All dies wird nur auf deinem eigenen Bildschirm angezeigt und nirgendwo sonst:
 |---|---|---|
 | Arbeitsspeicher, Speicher, Akkutemperatur, Laufzeit, Netzwerkgeschwindigkeit, WLAN- / Mobilfunkverbindung (Signal, Geschwindigkeit) | die Live-Werte | keine, oder Netzwerk- / WLAN-Status |
 | Datenverbrauch pro Tag und pro App, Speicher und Cache pro App, Bildschirmzeit, Liste der installierten Apps | der Tab Apps und die Daten-Kacheln | Nutzungszugriff (schaltest du selbst ein), installierte Apps |
-| CPU-Auslastung und die Prozessliste | optional, nur mit der separaten Shizuku-App | Shizuku (erlaubst du selbst) |
+| CPU-Auslastung und die Prozessliste, Akkuverbrauch, Dienste und offene Netzwerkverbindungen pro App | optional, nur mit der separaten Shizuku-App | Shizuku (erlaubst du selbst) |
+| Das Internet einer App sperren, eine App einschränken oder beenden | nur wenn du darauf tippst; die App ändert das auf deinem Telefon | Shizuku |
+| Eine Audiodatei, die du als Warnton wählst | wird in den Ordner für Benachrichtigungstöne kopiert, damit Android sie abspielen kann | keine (du wählst die Datei) |
 | Benachrichtigungen | die Live-Benachrichtigung, Statusleistensymbole und deine Warnungen | Benachrichtigungen |
 | Über anderen Apps zeichnen | die optionale Textleiste in der Statusleiste | Über anderen Apps einblenden |
 
@@ -33,9 +35,11 @@ Zur Ping-Messung öffnet die App eine kurze TCP-Verbindung zu `1.1.1.1` (dem öf
 
 **Update-Prüfung (standardmäßig aus).** Schaltest du *Nach Updates suchen* ein, fragt die App einmal täglich bei `api.github.com` nach der neuesten Version dieses Repositorys und meldet eine neue Version einmal. Gesendet wird nur die Anfrage selbst (wie bei jeder Webanfrage kann GitHub deine IP-Adresse sehen); nichts über dich oder dein Telefon. Die App installiert nie etwas ohne dich: Tippst du auf *Herunterladen und installieren*, lädt die App die APK aus dem GitHub-Release dieses Repositorys, prüft Name, Version und Signatur und öffnet das Android-Installationsfenster, das nach deiner Bestätigung fragt. Die Prüfung ist nicht verfügbar, wenn die App aus dem Google Play Store installiert wurde.
 
+**Namen nachschlagen (nur wenn du darauf tippst).** Auf der Seite einer App fragt der Knopf zum Nachschlagen den DNS-Server deines Telefons, welche Namen zu den IP-Adressen gehören, mit denen diese App verbunden ist. Diese Adressen gehen an diesen DNS-Server; sonst nichts.
+
 ## Speicherung und Löschung
 
-Deine Einstellungen liegen im privaten Speicher der App auf deinem Telefon. Die Verlaufsgrafiken liegen nur im Arbeitsspeicher und verschwinden, wenn die App stoppt. Das Deinstallieren der App oder das Löschen ihrer Daten entfernt alles.
+Deine Einstellungen liegen im privaten Speicher der App auf deinem Telefon. Die Verlaufsgrafiken liegen nur im Arbeitsspeicher und verschwinden, wenn die App stoppt. Das Deinstallieren der App oder das Löschen ihrer Daten entfernt alles. Fehler und Abstürze werden als einfache Textdateien (`app.log`, `crash-*.txt`) im eigenen Ordner der App auf deinem Telefon gespeichert; sie enthalten den technischen Fehler, die App-Version, das Telefonmodell und die Android-Version, aber keine persönlichen Daten, und sie werden nie gesendet, außer du teilst sie selbst.
 
 ## Kinder
 
@@ -43,4 +47,4 @@ Die App richtet sich nicht an Kinder und sammelt von niemandem Daten.
 
 ## Änderungen und Kontakt
 
-Ändert sich diese Erklärung, wird die neue Fassung mit neuem Datum in diesem Repository veröffentlicht. Fragen: Eröffne ein Issue unter https://github.com/ericbruggema/TaskBarStatsMobile/issues
+Ändert sich diese Erklärung, wird die neue Fassung mit neuem Datum in diesem Repository veröffentlicht. Fragen: Eröffne ein Issue unter https://github.com/ericbruggema/TaskBarStats-for-Android/issues

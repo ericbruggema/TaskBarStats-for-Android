@@ -16,6 +16,8 @@ class StatsTileService : TileService() {
         override fun run() { refresh(); if (listening) handler.postDelayed(this, 1000) }
     }
 
+    override fun attachBaseContext(base: android.content.Context) = super.attachBaseContext(Lang.wrap(base))
+
     override fun onStartListening() {
         listening = true
         Sampler.acquire(this)

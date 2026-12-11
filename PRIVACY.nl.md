@@ -1,11 +1,11 @@
-# Privacyverklaring: TaskBarStatsMobile
+# Privacyverklaring: TaskBarStats for Android
 
 [English](PRIVACY.md) · **Nederlands** · [Deutsch](PRIVACY.de.md)
 
-_Laatst bijgewerkt: 15 november 2026_
+_Laatst bijgewerkt: 10 december 2026_
 
-TaskBarStatsMobile toont live statistieken van je eigen telefoon. De app is open source (MIT):
-https://github.com/ericbruggema/TaskBarStatsMobile
+TaskBarStats for Android toont live statistieken van je eigen telefoon. De app is open source (MIT):
+https://github.com/ericbruggema/TaskBarStats-for-Android
 
 ## In het kort
 
@@ -21,7 +21,9 @@ Dit wordt alleen op je eigen scherm getoond en nergens anders:
 |---|---|---|
 | Geheugen, opslag, batterijtemperatuur, uptime, netwerksnelheid, wifi- / mobiele verbinding (signaal, snelheid) | de live cijfers | geen, of netwerk- / wifistatus |
 | Dataverbruik per dag en per app, opslag en cache per app, schermtijd, lijst met geïnstalleerde apps | het tabblad Apps en de datategels | Gebruikstoegang (zet je zelf aan), geïnstalleerde apps |
-| CPU-gebruik en de proceslijst | optioneel, alleen met de aparte Shizuku-app | Shizuku (geef je zelf toestemming voor) |
+| CPU-gebruik en de proceslijst, batterijverbruik, services en open netwerkverbindingen per app | optioneel, alleen met de aparte Shizuku-app | Shizuku (geef je zelf toestemming voor) |
+| Internet van een app blokkeren, een app beperken of stoppen | alleen als je erop tikt; de app wijzigt dit op je telefoon | Shizuku |
+| Een audiobestand dat je als meldingsgeluid kiest | gekopieerd naar de map Meldingsgeluiden op je telefoon, zodat Android het kan afspelen | geen (je kiest het bestand zelf) |
 | Meldingen | de live melding, statusbalkiconen en je waarschuwingen | Meldingen |
 | Tekenen over andere apps | de optionele tekststrip in de statusbalk | Weergeven over andere apps |
 
@@ -33,9 +35,11 @@ Om de ping te meten opent de app een korte TCP-verbinding naar `1.1.1.1` (de ope
 
 **Updatecontrole (standaard uit).** Zet je *Op updates controleren* aan, dan vraagt de app één keer per dag bij `api.github.com` naar de nieuwste release van deze repository en meldt een nieuwe versie één keer. Alleen het verzoek zelf wordt verstuurd (zoals bij elk webverzoek kan GitHub je IP-adres zien); niets over jou of je telefoon. De app installeert nooit iets zonder jou: tik je op *Downloaden en installeren*, dan haalt de app de APK van de GitHub-release van deze repository, controleert naam, versie en handtekening en opent het installatiescherm van Android, dat om je bevestiging vraagt. De controle is niet beschikbaar als de app uit de Google Play Store is geïnstalleerd.
 
+**Namen opzoeken (alleen als je erop tikt).** Op de pagina van een app vraagt de knop om namen op te zoeken aan de DNS-server van je telefoon welke namen horen bij de IP-adressen waarmee die app verbonden is. Die adressen gaan naar die DNS-server; verder niets.
+
 ## Opslag en verwijdering
 
-Je instellingen staan in de privéopslag van de app op je telefoon. De geschiedenisgrafieken staan alleen in het geheugen en verdwijnen als de app stopt. De app verwijderen of zijn gegevens wissen verwijdert alles.
+Je instellingen staan in de privéopslag van de app op je telefoon. De geschiedenisgrafieken staan alleen in het geheugen en verdwijnen als de app stopt. De app verwijderen of zijn gegevens wissen verwijdert alles. Fouten en crashes worden als gewone tekstbestanden (`app.log`, `crash-*.txt`) in de eigen map van de app op je telefoon bewaard; ze bevatten de technische fout, de appversie, het telefoonmodel en de Androidversie, maar geen persoonlijke gegevens, en ze worden nooit verstuurd tenzij je ze zelf deelt.
 
 ## Kinderen
 
@@ -43,4 +47,4 @@ De app is niet op kinderen gericht en verzamelt van niemand gegevens.
 
 ## Wijzigingen en contact
 
-Als deze verklaring verandert, wordt de nieuwe versie met een nieuwe datum in deze repository gepubliceerd. Vragen: open een issue op https://github.com/ericbruggema/TaskBarStatsMobile/issues
+Als deze verklaring verandert, wordt de nieuwe versie met een nieuwe datum in deze repository gepubliceerd. Vragen: open een issue op https://github.com/ericbruggema/TaskBarStats-for-Android/issues

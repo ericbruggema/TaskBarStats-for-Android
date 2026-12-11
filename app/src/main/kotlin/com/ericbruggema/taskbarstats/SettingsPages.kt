@@ -67,6 +67,8 @@ internal const val SP_CAMERA = 9
 internal const val SP_ABOUT = 10
 internal const val SP_FONT = 11
 internal const val SP_EDIT = 12
+internal const val SP_LOGS = 13
+internal const val SP_LANG = 14
 
 /** Tabblad "Instellingen" in de onderbalk. */
 internal const val TAB_SETTINGS = 8
@@ -89,7 +91,7 @@ internal fun openTab(i: Int) {
 /** Terugknop: één stap omhoog binnen Instellingen. Geeft true als er iets te sluiten viel. */
 internal fun settingsBack(): Boolean {
     if (currentTab != TAB_SETTINGS || settingsPage == SP_HUB) return false
-    settingsPage = when (settingsPage) { SP_CAMERA -> SP_STRIP; SP_EDIT -> SP_THEME; else -> SP_HUB }
+    settingsPage = when (settingsPage) { SP_CAMERA -> SP_STRIP; SP_EDIT -> SP_THEME; SP_LOGS -> SP_ABOUT; else -> SP_HUB }
     return true
 }
 
@@ -108,6 +110,8 @@ internal fun SettingsTab(s: Snapshot) {
         SP_ABOUT -> AboutPage()
         SP_FONT -> FontPage(s)
         SP_EDIT -> ThemeEditPage()
+        SP_LOGS -> LogsPage()
+        SP_LANG -> LanguagePage()
         else -> Hub()
     }
 }
@@ -127,7 +131,7 @@ private fun BackBar(title: String, back: Int = SP_HUB) {
 
 /** Een categoriepagina: terugknop met titel, optioneel een voorbeeld dat bovenaan blijft staan, daaronder de bediening. */
 @Composable
-private fun Page(title: String, back: Int = SP_HUB, fixed: (@Composable () -> Unit)? = null, content: @Composable ColumnScope.() -> Unit) {
+internal fun Page(title: String, back: Int = SP_HUB, fixed: (@Composable () -> Unit)? = null, content: @Composable ColumnScope.() -> Unit) {
     Column(Modifier.fillMaxSize()) {
         BackBar(title, back)
         if (fixed != null) Box(Modifier.padding(start = 16.dp, end = 16.dp, top = 6.dp)) { fixed() }
@@ -148,10 +152,10 @@ private fun WrappedPage(body: @Composable () -> Unit) {
 }
 
 @Composable
-private fun SectionNote(text: String) = Text(text, color = Dim, fontSize = 14.sp)
+internal fun SectionNote(text: String) = Text(text, color = Dim, fontSize = 14.sp)
 
 @Composable
-private fun BtnCard(text: String, accent: Boolean = false, color: Color? = null, onClick: () -> Unit) = Button(
+internal fun BtnCard(text: String, accent: Boolean = false, color: Color? = null, onClick: () -> Unit) = Button(
     onClick = onClick,
     colors = ButtonDefaults.buttonColors(containerColor = color ?: if (accent) CMem else Card, contentColor = if (accent || color != null) Bg else Fg),
 ) { Text(text) }
@@ -173,7 +177,7 @@ private fun HubRow(title: String, summary: String, onLong: (() -> Unit)? = null,
 // ---------- overzicht ----------
 
 const val WEBSITE = "https://taskbarstats.com"
-const val REPO_URL = "https://github.com/ericbruggema/TaskBarStatsMobile"
+const val REPO_URL = "https://github.com/ericbruggema/TaskBarStats-for-Android"
 
 /** Vraagt om een ster op GitHub; goud, zodat hij opvalt naast de website-kaart. */
 @Composable
@@ -238,10 +242,38 @@ private fun Hub() {
         }) { settingsPage = SP_THEME }
         val fam = listOf(R.string.font_f0, R.string.font_f1, R.string.font_f2, R.string.font_f3, R.string.font_f4, R.string.font_f5)
         HubRow(stringResource(R.string.set_font), stringResource(fam[Fonts.family]) + " \u00B7 " + Fonts.scale + "%") { settingsPage = SP_FONT }
+        val lang = Lang.get(ctx)
+        // "Language" staat er altijd in het Engels bij, zodat je hem ook terugvindt in een taal die je niet leest
+        val langTitle = stringResource(R.string.set_language)
+        HubRow(if (langTitle == "Language") langTitle else "$langTitle · Language", Lang.choices.firstOrNull { it.first == lang && lang.isNotEmpty() }?.second ?: stringResource(R.string.lang_system)) { settingsPage = SP_LANG }
         HubRow(stringResource(R.string.tab_permissions), if (missing == 0) stringResource(R.string.set_all_ok) else stringResource(R.string.set_missing, missing)) { settingsPage = SP_PERMS }
         if (!UpdateChecker.fromPlay(ctx)) HubRow(stringResource(R.string.update_title), if (UpdateChecker.enabled(ctx)) on else off) { settingsPage = SP_UPDATES }
         HubRow(stringResource(R.string.setup_again), "") { showSetup = true }
+        val crashes = AppLog.crashCount()
+        HubRow(stringResource(R.string.logs_title), if (crashes == 0) stringResource(R.string.logs_none) else stringResource(R.string.logs_crashes_n, crashes)) { settingsPage = SP_LOGS }
         HubRow(stringResource(R.string.set_about), UpdateChecker.current(ctx)) { settingsPage = SP_ABOUT }
+    }
+}
+
+// ---------- taal ----------
+
+@Composable
+private fun LanguagePage() {
+    val ctx = LocalContext.current
+    val current = Lang.get(ctx)
+    Page(stringResource(R.string.set_language)) {
+        SectionNote(stringResource(R.string.lang_hint))
+        for ((code, name) in Lang.choices) {
+            val selected = code == current
+            Row(
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(if (selected) CMem.copy(alpha = 0.22f) else Card)
+                    .clickable { if (!selected) Lang.set(ctx as android.app.Activity, code) }.padding(horizontal = 16.dp, vertical = 16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(if (code.isEmpty()) stringResource(R.string.lang_system) else name, color = Fg, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+                if (selected) Text("✓", color = CMem, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+            }
+        }
     }
 }
 
@@ -255,11 +287,13 @@ private fun LivePreview() {
     val density = ctx.resources.displayMetrics.density
     val detected = StatusBarOverlay.detected(LocalView.current)
     val camDp = (if (StatusBarOverlay.camAuto(ctx) && detected != null) detected.width() else StatusBarOverlay.camWidth(ctx)) / density
-    StripPreview(
-        StatusBarOverlay.position(ctx), StatusBarOverlay.avoidCutout(ctx), camDp,
-        StatusBarOverlay.camMargin(ctx) / density, StatusBarOverlay.camShift(ctx) / density, StatusBarOverlay.nudge(ctx).toFloat(),
-    ) {
-        StatusBarOverlay.prefs(ctx).edit().putInt("overlay_pos", it).apply(); StatusBarOverlay.refresh(ctx); previewTick++
+    androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Ltr) {
+        StripPreview(
+            StatusBarOverlay.position(ctx), StatusBarOverlay.avoidCutout(ctx), camDp,
+            StatusBarOverlay.camMargin(ctx) / density, StatusBarOverlay.camShift(ctx) / density, StatusBarOverlay.nudge(ctx).toFloat(),
+        ) {
+            StatusBarOverlay.prefs(ctx).edit().putInt("overlay_pos", it).apply(); StatusBarOverlay.refresh(ctx); previewTick++
+        }
     }
 }
 
@@ -341,9 +375,9 @@ private fun NotifPage(s: Snapshot) {
         // voorbeeld van de melding zelf (zelfde tekst als de echte melding, live)
         Text(stringResource(R.string.notif_example), color = Dim, fontSize = 13.sp)
         Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Card).padding(14.dp)) {
-            Text("TaskBarStats · " + stringResource(R.string.notif_now), color = Dim, fontSize = 12.sp)
+            Text(stringResource(R.string.app_name) + " · " + stringResource(R.string.notif_now), color = Dim, fontSize = 12.sp)
             Text("MEM ${Fmt.percent(s.memPercent)}   ↓ ${Fmt.rate(s.rxBps)}   ↑ ${Fmt.rate(s.txBps)}", color = Fg, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-            Text("Disk ${Fmt.percent(s.storagePercent)}   Ping ${s.pingMs?.let { "$it ms" } ?: "—"}", color = Dim, fontSize = 14.sp)
+            Text("Disk ${Fmt.percent(s.storagePercent)}   Ping ${s.pingMs?.let { Fmt.ms(it) } ?: "—"}", color = Dim, fontSize = 14.sp)
         }
         BtnCard(stringResource(if (live) R.string.stop_monitor else R.string.start_monitor), accent = true) {
             if (live) MonitorService.stop(ctx) else MonitorService.start(ctx); live = !live
@@ -545,10 +579,11 @@ private fun AboutPage() {
         WebsiteCard()
         StarCard()
         SectionNote(stringResource(R.string.about_by))
-        BtnCard(stringResource(R.string.about_github)) { open("https://github.com/ericbruggema/TaskBarStatsMobile") }
-        BtnCard(stringResource(R.string.about_releases)) { open("https://github.com/ericbruggema/TaskBarStatsMobile/releases/latest") }
-        BtnCard(stringResource(R.string.about_privacy)) { open("https://github.com/ericbruggema/TaskBarStatsMobile/blob/main/PRIVACY.md") }
+        BtnCard(stringResource(R.string.about_github)) { open("https://github.com/ericbruggema/TaskBarStats-for-Android") }
+        BtnCard(stringResource(R.string.about_releases)) { open("https://github.com/ericbruggema/TaskBarStats-for-Android/releases/latest") }
+        BtnCard(stringResource(R.string.about_privacy)) { open("https://github.com/ericbruggema/TaskBarStats-for-Android/blob/main/PRIVACY.md") }
         BtnCard(stringResource(R.string.about_windows)) { open("https://github.com/ericbruggema/TaskbarStats") }
+        BtnCard(stringResource(R.string.logs_title)) { settingsPage = SP_LOGS }
         SectionNote(stringResource(R.string.about_credits))
     }
 }

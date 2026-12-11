@@ -1,17 +1,17 @@
 <div align="center">
 
-# TaskBarStatsMobile (experimental)
+# TaskBarStats for Android (experimental)
 
 **Live memory, network, storage and ping on your Android phone: status bar, widgets, notification and cockpit.**
 
-<a href="https://github.com/ericbruggema/TaskBarStatsMobile"><img alt="Like it? Give it a star on GitHub" src="https://img.shields.io/badge/%E2%98%85%20Like%20it?%20Give%20it%20a%20star%20on%20GitHub-FFC107?style=for-the-badge"></a>
+<a href="https://github.com/ericbruggema/TaskBarStats-for-Android"><img alt="Like it? Give it a star on GitHub" src="https://img.shields.io/badge/%E2%98%85%20Like%20it?%20Give%20it%20a%20star%20on%20GitHub-FFC107?style=for-the-badge"></a>
 <a href="https://taskbarstats.com"><img alt="taskbarstats.com" src="https://img.shields.io/badge/%F0%9F%8C%90%20taskbarstats.com-3DDC84?style=for-the-badge"></a>
- src="https://img.shields.io/badge/Download%20latest%20APK-4FC3F7?style=for-the-badge&logo=android&logoColor=white"></a>
+<a href="https://github.com/ericbruggema/TaskBarStats-for-Android/releases/latest"><img alt="Download latest APK" src="https://img.shields.io/badge/Download%20latest%20APK-4FC3F7?style=for-the-badge&logo=android&logoColor=white"></a>
 
 <sub>Open the page and tap the <code>.apk</code> under <em>Assets</em>. The app can also check for updates itself (off by default).</sub>
 
-<a href="https://github.com/ericbruggema/TaskBarStatsMobile/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/ericbruggema/TaskBarStatsMobile?label=latest&color=4FC3F7"></a>
-<a href="https://github.com/ericbruggema/TaskBarStatsMobile/actions/workflows/android.yml"><img alt="Android CI" src="https://github.com/ericbruggema/TaskBarStatsMobile/actions/workflows/android.yml/badge.svg"></a>
+<a href="https://github.com/ericbruggema/TaskBarStats-for-Android/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/ericbruggema/TaskBarStats-for-Android?label=latest&color=4FC3F7"></a>
+<a href="https://github.com/ericbruggema/TaskBarStats-for-Android/actions/workflows/android.yml"><img alt="Android CI" src="https://github.com/ericbruggema/TaskBarStats-for-Android/actions/workflows/android.yml/badge.svg"></a>
 <img alt="Android 8.0+" src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white">
 <img alt="MIT" src="https://img.shields.io/badge/license-MIT-lightgrey">
 
@@ -19,7 +19,7 @@
 
 </div>
 
-TaskBarStatsMobile is the Android companion of the Windows monitor [TaskbarStats](https://github.com/ericbruggema/TaskbarStats): live memory, network, storage, ping and temperature on an Android
+TaskBarStats for Android is the Android companion of the Windows monitor [TaskbarStats](https://github.com/ericbruggema/TaskbarStats): live memory, network, storage, ping and temperature on an Android
 phone or tablet, as a dashboard, a fullscreen cockpit, a home-screen widget, an ongoing notification (also on the
 lock screen), a Quick Settings tile and tiny figures **in the status bar** next to the clock and system icons. Tiles can be hidden and reordered, each widget has its own settings, and CPU % is optional (see below).
 The battery is left out on purpose: Android already shows it everywhere.
@@ -35,19 +35,60 @@ colour themes and the layout of the Windows app, nothing else.
 |---|---|---|
 | ![Widget](docs/screenshots/homescreen.png) | ![Notification](docs/screenshots/notification.png) | ![Lock screen](docs/screenshots/lockscreen.png) |
 
-**Demo:** [57 s teaser](docs/videos/taskbarstatsmobile-teaser-en.mp4) · [151 s full tour](docs/videos/taskbarstatsmobile-tour-en.mp4) · [gif](docs/videos/taskbarstatsmobile-hero-en.gif) (portrait; screen recordings of the emulator with made-up traffic; toolkit in [tools/demo](tools/demo)).
+**Demo:** [57 s teaser](docs/videos/taskbarstats-android-teaser-en.mp4) · [151 s full tour](docs/videos/taskbarstats-android-tour-en.mp4) · [gif](docs/videos/taskbarstats-android-hero-en.gif) (portrait; screen recordings of the emulator with made-up traffic; toolkit in [tools/demo](tools/demo)).
 
-[Privacy policy](PRIVACY.md) ([nl](PRIVACY.nl.md), [de](PRIVACY.de.md)): the app collects nothing and sends nothing except one ping connection to `1.1.1.1` (and, only if you switch it on, a daily update check on GitHub).
+[Privacy policy](PRIVACY.md) ([nl](PRIVACY.nl.md), [de](PRIVACY.de.md)): the app collects nothing and sends nothing except one ping connection to `1.1.1.1` (and, only if you ask for it, a daily update check on GitHub or a lookup of the names behind an app's connections).
 
 All screenshots come from an Android 15 emulator with its own (fake) traffic; no personal data.
 
+## New in 0.9: see and control each app, and Arabic
+
+| All apps | One app: controls | Running, battery, connections |
+|---|---|---|
+| ![All apps](docs/screenshots/app-list.png) | ![One app: controls](docs/screenshots/app-controls.png) | ![Running, battery, connections](docs/screenshots/app-running.png) |
+
+- **Apps → All apps**: every app in one list, sorted by data, background data, CPU, memory, battery, storage or screen time. Tap one for its own page.
+- **A page per app**: data use (right now, today, 7 or 30 days; Wi-Fi and mobile; in use and in the background; per day or week), running processes and services, how often it restarted, battery use, open connections, storage and screen time.
+- **Block an app's internet** without root and without a VPN: on Wi-Fi, on mobile data or both. **Restrict background activity** and **force stop** from the same page.
+- **Alerts per app**: too much background data, CPU, memory or battery, plus a daily data limit for a single app.
+- **Your own alert sounds**: per alert the default sound, silent, a system sound or your own audio file, with a test button.
+- **Arabic**, with a right-to-left layout, and a **language choice** inside the app.
+
+| Blocked apps, one button to undo | Alerts per app with sounds | Language |
+|---|---|---|
+| ![Blocked apps, one button to undo](docs/screenshots/app-blocked.png) | ![Alerts per app with sounds](docs/screenshots/alerts.png) | ![Language](docs/screenshots/language.png) |
+
+| Arabic: Live | Arabic: an app |
+|---|---|
+| ![Arabic: Live](docs/screenshots/arabic-live.png) | ![Arabic: an app](docs/screenshots/arabic-app.png) |
+
+### What needs what
+
+| Feature | Needs |
+|---|---|
+| Data use per app, storage, screen time, background-data alert, daily data limit | Usage access |
+| Blocking internet | [Shizuku](https://shizuku.rikka.app/) and Android 11 or newer |
+| Restrict background, force stop, live speed per app, processes, services, battery per app, connections, CPU / memory / battery alerts | Shizuku |
+| Your own audio file as alert sound | Android 10 or newer |
+
+### Good to know
+
+- Android forgets blocks when the phone restarts. The app sets them again once Shizuku runs and the app is opened or the live monitor runs.
+- Blocking *only* Wi-Fi or *only* mobile data works while the live monitor runs, because the app has to follow network changes.
+- System apps are protected: you have to ask for their controls first. Core parts of Android, Shizuku and this app cannot be blocked.
+- Battery figures per app are Android's own estimates since the last full charge.
+- Connections show IP addresses and ports, not what is sent. Names are only looked up when you tap *Look up names*.
+- The Arabic translation has not been checked by a native speaker yet. Corrections are welcome.
+- Tested on an Android 15 emulator only; Android 11 to 14 and real phones have not been tried.
+
 ## Navigation
 
-A bottom bar with five fixed places: **Live** (the dashboard, with a button for the cockpit), **Apps**, **History**, **Alerts** and **Settings**. Settings is an overview with one short page per subject: *Status bar strip* (with the preview fixed at the top, so you see every change at once; the camera has its own page), *Notification and icons* (one icon, separate icons or rotating, as one choice), *Which figures*, *Home-screen widgets*, *Tiles*, *Theme* (with an editor for your own colours), *Font and size* (font, text size, bold), *Permissions* (with a count of what is still missing), *Updates*, *Run setup again* and *About* (version, links, licence). The back button goes one step up.
+A bottom bar with five fixed places: **Live** (the dashboard, with a button for the cockpit), **Apps**, **History**, **Alerts** and **Settings**. Settings is an overview with one short page per subject: *Status bar strip* (with the preview fixed at the top, so you see every change at once; the camera has its own page), *Notification and icons* (one icon, separate icons or rotating, as one choice), *Which figures*, *Home-screen widgets*, *Tiles*, *Theme* (with an editor for your own colours), *Font and size* (font, text size, bold), *Language*, *Permissions* (with a count of what is still missing), *Updates*, *Run setup again* and *About* (version, links, licence). The back button goes one step up.
 
 | Live | Settings | Strip and camera | Notification and icons |
 |---|---|---|---|
-| ![Live](docs/screenshots/dashboard.png) | ![Settings](docs/screenshots/widget-tab.png) | ![Strip and camera](docs/screenshots/strip-preview.png) | \1
+| ![Live](docs/screenshots/dashboard.png) | ![Settings](docs/screenshots/widget-tab.png) | ![Strip and camera](docs/screenshots/strip-preview.png) | ![Notification and icons](docs/screenshots/notif-page.png) |
+
 | Theme | Edit theme | Font and size |
 |---|---|---|
 | ![Theme](docs/screenshots/themes.png) | ![Edit theme](docs/screenshots/theme-edit.png) | ![Font and size](docs/screenshots/font-page.png) |
@@ -113,6 +154,7 @@ Widget settings (with the graphs switch) and the Quick Settings tile:
 
 | Screen | What it does | Needs |
 |---|---|---|
+| **Apps → All apps** | all apps in one sortable list; tap one for its page with controls (see *New in 0.9*) | Usage access; controls: Shizuku |
 | **Apps → Data use** | Wi-Fi and mobile data per day, last 7 or 30 days, with a total | Usage access |
 | **Apps → Traffic per app** | download / upload per app (today, 7 or 30 days) | Usage access |
 | **Apps → Storage per app** | app, data and **cache** per app, the total cache, sorting by size or cache. Tap an app for its numbers and the ways to clear cache: *Clear all caches* (Shizuku frees the cache of all apps at once; apps in use or managed by the system may keep some), the app's info page (Storage → Clear cache; Android only lets an app clear its own cache otherwise) or the storage settings | Usage access (clear all: Shizuku) |
@@ -120,12 +162,12 @@ Widget settings (with the graphs switch) and the Quick Settings tile:
 | **Apps → Autostart** | apps that registered for `BOOT_COMPLETED` (Android has no real autostart list) | nothing (`QUERY_ALL_PACKAGES` is granted at install) |
 | **Apps → Processes** | running processes with CPU and RAM, every 3 s. Tap one for details (command line, who started it, user, age, what keeps it running, its components) and actions: open the app (brings it to the front), app info, force stop, end the process, copy the command line | Shizuku |
 | **History** | per-minute averages of memory, network, ping and CPU for up to 24 h (in memory: it builds up while the app is open or the live monitor runs) | nothing |
-| **Alerts** | notification when memory, storage, ping or temperature goes over a limit (off by default, max one per 10 min per item, needs the live monitor) | notifications |
+| **Alerts** | notification when memory, storage, ping or temperature goes over a limit, or when one app uses too much background data, CPU, memory or battery; a sound of your choice per alert (all off by default, needs the live monitor) | notifications |
 | **Settings → Permissions** | one card per optional permission with its state and a button that opens exactly the right Android page (notifications, display over other apps, usage access, battery optimisation, Shizuku) | - |
 
 Two more tiles: **Connection** (Wi-Fi / mobile, signal in dBm, link speed, band) and **Uptime**. Everything that needs a
 special permission is explained where it is used and links straight to the right settings page; the state is re-read when
-you come back. Nothing leaves the device.
+you come back. Nothing leaves the device unless you ask for it (update check, looking up connection names).
 
 ![Permissions](docs/screenshots/permissions.png)
 
@@ -196,15 +238,23 @@ Optional and off by default: *Check for updates* (Settings → Updates) asks Git
 
 ![The update check in its four states](docs/screenshots/updates.png)
 
+## When something goes wrong: logs and crash reports
+
+Every error is recorded in `app.log`, and every crash (an uncaught error on any thread, also in the background service or widget) gets its own report `crash-<date>-fatal.txt` with the full stack including its causes, version, phone model, Android version, memory and the last log lines (the newest 30 are kept). A crash outside Java (native), an ANR (the app did not respond) and an app that Android stopped for low memory are picked up from Android's own exit history at the next start. The measuring threads restart themselves after an error instead of taking the app down. At the next start a dialog says the app crashed, with a button to the report.
+
+Read them in the app: *Settings → Logs and crash reports* (also under *About*): open a file, copy it, share it (mail, chat), share everything as one zip, save the zip to a place you choose, copy a short diagnostics text, or delete the crash reports. Outside the app the same files are in `Android/data/com.ericbruggema.taskbarstatsmobile/files/logs` (over USB, or `adb pull`). Nothing is ever sent anywhere unless you share it yourself.
+
+![Logs and crash reports page](docs/screenshots/logs.png)
+
 ## Languages
 
-English, Dutch and German (`res/values*/strings.xml`), following the system language (per-app language on Android 13+).
+English, Dutch, German and Arabic (`res/values*/strings.xml`). The app follows the phone's language, or you pick one under *Settings → Language*. Arabic mirrors the whole layout.
 
-## CPU % with Shizuku
+## Shizuku (CPU % and app controls)
 
 1. Install the Shizuku app and start it (Android 11+: wireless debugging, no PC needed; or `adb`).
-2. Open TaskBarStatsMobile; the CPU tile says what is missing. Tap **Allow Shizuku access** and accept Shizuku's question.
-3. TaskBarStatsMobile starts a tiny `UserService` through Shizuku (shell privileges) that reads `/proc/stat` for it.
+2. Open TaskBarStats for Android; the CPU tile says what is missing. Tap **Allow Shizuku access** and accept Shizuku's question.
+3. TaskBarStats for Android starts a tiny `UserService` through Shizuku (shell privileges) that reads `/proc/stat` for it. The same service does the app controls, using Android's own `cmd`, `dumpsys` and `am` commands.
 
 Shizuku has to be started again after a reboot (except on Android 13+ with its auto-start on trusted Wi-Fi).
 `dumpsys cpuinfo` with the `DUMP` permission was tried and does **not** work: the service is invisible to normal apps (SELinux).
@@ -247,12 +297,17 @@ Shizuku CPU source all work after shrinking. A draft store listing is in [PLAY-S
 | `Themes.kt`, `Fmt.kt` | palettes and Windows-theme import; number formatting |
 | `ShizukuCpu.kt`, `aidl/IStatsService.aidl` | optional CPU source and process list (`top`) through Shizuku's `UserService` |
 | `AppData.kt` | usage access, data use, per-app traffic / storage / screen time, autostart list, process parsing |
-| `Alerts.kt` | threshold notifications |
+| `Alerts.kt`, `AppAlerts.kt`, `AlertSounds.kt` | threshold notifications, the per-app alerts and data limits, one notification channel per sound |
+| `AppList.kt`, `AppPage.kt` | the list of all apps and the page of one app |
+| `AppUsage.kt` | data per app, battery estimates, open connections, services |
+| `Firewall.kt` | which apps are blocked on which network, and setting that again after a network change |
+| `Lang.kt` | the language choice |
 | `StatusItems.kt`, `Setup.kt` | the chosen status bar items (icon drawing, values) and the first-start setup screen |
 | `Tabs2.kt` | the Apps, History, Alerts and Permissions tabs |
+| `AppLog.kt`, `LogsPage.kt` | the log file, crash reports (uncaught-error handler, Android exit history), and the page to read, copy, share and save them |
 | `SettingsPages.kt` | the Settings overview and its pages (strip, camera, notification and icons, figures, widgets, theme, updates) |
 
 ## Not done yet
 
-Persistent history (it is kept in memory only), the Play Store graphics, and a check on real
-hardware (everything was tested on an Android 15 emulator).
+Persistent history (it is kept in memory only), the Play Store graphics, a review of the Arabic text, and a check on real
+hardware and older Android versions (everything was tested on an Android 15 emulator).

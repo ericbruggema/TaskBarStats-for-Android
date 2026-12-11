@@ -1,17 +1,17 @@
 <div align="center">
 
-# TaskBarStatsMobile (experimenteel)
+# TaskBarStats for Android (experimenteel)
 
 **Live geheugen, netwerk, opslag en ping op je Android-telefoon: statusbalk, widgets, melding en cockpit.**
 
-<a href="https://github.com/ericbruggema/TaskBarStatsMobile"><img alt="Bevalt het? Geef een ster op GitHub" src="https://img.shields.io/badge/%E2%98%85%20Bevalt%20het?%20Geef%20een%20ster%20op%20GitHub-FFC107?style=for-the-badge"></a>
+<a href="https://github.com/ericbruggema/TaskBarStats-for-Android"><img alt="Bevalt het? Geef een ster op GitHub" src="https://img.shields.io/badge/%E2%98%85%20Bevalt%20het?%20Geef%20een%20ster%20op%20GitHub-FFC107?style=for-the-badge"></a>
 <a href="https://taskbarstats.com"><img alt="taskbarstats.com" src="https://img.shields.io/badge/%F0%9F%8C%90%20taskbarstats.com-3DDC84?style=for-the-badge"></a>
- nieuwste APK" src="https://img.shields.io/badge/Download%20nieuwste%20APK-4FC3F7?style=for-the-badge&logo=android&logoColor=white"></a>
+<a href="https://github.com/ericbruggema/TaskBarStats-for-Android/releases/latest"><img alt="Download nieuwste APK" src="https://img.shields.io/badge/Download%20nieuwste%20APK-4FC3F7?style=for-the-badge&logo=android&logoColor=white"></a>
 
 <sub>Open de pagina en tik op het <code>.apk</code>-bestand onder <em>Assets</em>. De app kan ook zelf op updates controleren (standaard uit).</sub>
 
-<a href="https://github.com/ericbruggema/TaskBarStatsMobile/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/ericbruggema/TaskBarStatsMobile?label=latest&color=4FC3F7"></a>
-<a href="https://github.com/ericbruggema/TaskBarStatsMobile/actions/workflows/android.yml"><img alt="Android CI" src="https://github.com/ericbruggema/TaskBarStatsMobile/actions/workflows/android.yml/badge.svg"></a>
+<a href="https://github.com/ericbruggema/TaskBarStats-for-Android/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/ericbruggema/TaskBarStats-for-Android?label=latest&color=4FC3F7"></a>
+<a href="https://github.com/ericbruggema/TaskBarStats-for-Android/actions/workflows/android.yml"><img alt="Android CI" src="https://github.com/ericbruggema/TaskBarStats-for-Android/actions/workflows/android.yml/badge.svg"></a>
 <img alt="Android 8.0+" src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white">
 <img alt="MIT" src="https://img.shields.io/badge/license-MIT-lightgrey">
 
@@ -19,7 +19,7 @@
 
 </div>
 
-TaskBarStatsMobile is de Android-companion van de Windows-monitor [TaskbarStats](https://github.com/ericbruggema/TaskbarStats): live geheugen, netwerk, opslag, ping en temperatuur op een Android-telefoon of -tablet, als dashboard, fullscreen cockpit, widget op het beginscherm, doorlopende melding (ook op het vergrendelscherm), Snelle-instellingen-tegel en kleine cijfers **in de statusbalk** naast de klok en de systeemiconen. Tegels kun je verbergen en herschikken, elke widget heeft eigen instellingen en CPU % is optioneel (zie hieronder).
+TaskBarStats for Android is de Android-companion van de Windows-monitor [TaskbarStats](https://github.com/ericbruggema/TaskbarStats): live geheugen, netwerk, opslag, ping en temperatuur op een Android-telefoon of -tablet, als dashboard, fullscreen cockpit, widget op het beginscherm, doorlopende melding (ook op het vergrendelscherm), Snelle-instellingen-tegel en kleine cijfers **in de statusbalk** naast de klok en de systeemiconen. Tegels kun je verbergen en herschikken, elke widget heeft eigen instellingen en CPU % is optioneel (zie hieronder).
 De batterij is bewust weggelaten: Android toont die al overal.
 
 Dit is een aparte Kotlin / Jetpack Compose-app, geen port van de WinForms-code. Alleen het idee, de kleurthema's en de indeling komen van de Windows-app.
@@ -32,19 +32,60 @@ Dit is een aparte Kotlin / Jetpack Compose-app, geen port van de WinForms-code. 
 |---|---|---|
 | ![Widget](docs/screenshots/homescreen.png) | ![Melding](docs/screenshots/notification.png) | ![Vergrendelscherm](docs/screenshots/lockscreen.png) |
 
-**Demo (Engels):** [teaser van 57 s](docs/videos/taskbarstatsmobile-teaser-en.mp4) · [volledige tour van 151 s](docs/videos/taskbarstatsmobile-tour-en.mp4) · [gif](docs/videos/taskbarstatsmobile-hero-en.gif) (staand; schermopnames van de emulator met verzonnen verkeer; gereedschap in [tools/demo](tools/demo)).
+**Demo (Engels):** [teaser van 57 s](docs/videos/taskbarstats-android-teaser-en.mp4) · [volledige tour van 151 s](docs/videos/taskbarstats-android-tour-en.mp4) · [gif](docs/videos/taskbarstats-android-hero-en.gif) (staand; schermopnames van de emulator met verzonnen verkeer; gereedschap in [tools/demo](tools/demo)).
 
-[Privacyverklaring](PRIVACY.nl.md): de app verzamelt niets en verstuurt niets behalve één ping-verbinding naar `1.1.1.1` (en, alleen als je dat aanzet, een dagelijkse updatecontrole bij GitHub).
+[Privacyverklaring](PRIVACY.nl.md): de app verzamelt niets en verstuurt niets behalve één ping-verbinding naar `1.1.1.1` (en, alleen als je daarom vraagt, een dagelijkse updatecontrole bij GitHub of het opzoeken van de namen achter de verbindingen van een app).
 
 Alle screenshots komen uit een Android 15-emulator met eigen (verzonnen) verkeer; geen persoonlijke gegevens. De screenshots tonen de Engelse interface.
 
+## Nieuw in 0.9: elke app bekijken en beheren, en Arabisch
+
+| Alle apps | Eén app: bediening | Actief, batterij, verbindingen |
+|---|---|---|
+| ![Alle apps](docs/screenshots/app-list.png) | ![Eén app: bediening](docs/screenshots/app-controls.png) | ![Actief, batterij, verbindingen](docs/screenshots/app-running.png) |
+
+- **Apps → Alle apps**: alle apps in één lijst, gesorteerd op data, achtergronddata, CPU, geheugen, batterij, opslag of schermtijd. Tik op een app voor zijn eigen pagina.
+- **Een pagina per app**: dataverbruik (nu, vandaag, 7 of 30 dagen; wifi en mobiel; in gebruik en op de achtergrond; per dag of week), draaiende processen en services, hoe vaak hij herstartte, batterijverbruik, open verbindingen, opslag en schermtijd.
+- **Internet van een app blokkeren** zonder root en zonder VPN: op wifi, op mobiele data of allebei. **Achtergrondactiviteit beperken** en **geforceerd stoppen** op dezelfde pagina.
+- **Meldingen per app**: te veel achtergronddata, CPU, geheugen of batterij, plus een daglimiet voor data van één app.
+- **Eigen meldingsgeluiden**: per melding het standaardgeluid, stil, een systeemgeluid of je eigen audiobestand, met een testknop.
+- **Arabisch**, met een indeling van rechts naar links, en een **taalkeuze** in de app.
+
+| Geblokkeerde apps, met één knop terug | Meldingen per app met geluid | Taal |
+|---|---|---|
+| ![Geblokkeerde apps, met één knop terug](docs/screenshots/app-blocked.png) | ![Meldingen per app met geluid](docs/screenshots/alerts.png) | ![Taal](docs/screenshots/language.png) |
+
+| Arabisch: Live | Arabisch: een app |
+|---|---|
+| ![Arabisch: Live](docs/screenshots/arabic-live.png) | ![Arabisch: een app](docs/screenshots/arabic-app.png) |
+
+### Wat heb je waarvoor nodig
+
+| Functie | Vereist |
+|---|---|
+| Data per app, opslag, schermtijd, melding bij achtergronddata, daglimiet | Gebruikstoegang |
+| Internet blokkeren | [Shizuku](https://shizuku.rikka.app/) en Android 11 of nieuwer |
+| Achtergrond beperken, geforceerd stoppen, live snelheid per app, processen, services, batterij per app, verbindingen, meldingen voor CPU / geheugen / batterij | Shizuku |
+| Eigen audiobestand als meldingsgeluid | Android 10 of nieuwer |
+
+### Goed om te weten
+
+- Android vergeet blokkades als de telefoon herstart. De app zet ze weer zodra Shizuku draait en de app geopend is of de live monitor loopt.
+- *Alleen* wifi of *alleen* mobiele data blokkeren werkt zolang de live monitor draait, omdat de app netwerkwissels moet volgen.
+- Systeemapps zijn beschermd: je moet eerst om de bediening vragen. Kernonderdelen van Android, Shizuku en deze app kun je niet blokkeren.
+- De batterijcijfers per app zijn Androids eigen schattingen sinds de laatste volle lading.
+- Bij verbindingen zie je IP-adressen en poorten, niet wat er verstuurd wordt. Namen worden pas opgezocht als je op de knop tikt.
+- De Arabische vertaling is nog niet nagekeken door iemand die Arabisch als moedertaal heeft. Verbeteringen zijn welkom.
+- Alleen getest op een Android 15-emulator; Android 11 tot en met 14 en echte telefoons zijn niet geprobeerd.
+
 ## Navigatie
 
-Een onderbalk met vijf vaste plekken: **Live** (het dashboard, met een knop voor de cockpit), **Apps**, **Geschiedenis**, **Meldingen** en **Instellingen**. Instellingen is een overzicht met per onderwerp één korte pagina: *Statusbalkstrook* (met het voorbeeld vast bovenaan, zodat je elke wijziging meteen ziet; de camera heeft een eigen pagina), *Melding en iconen* (één icoon, losse iconen of wisselend, als één keuze), *Welke cijfers*, *Startschermwidgets*, *Tegels*, *Thema* (met een editor voor eigen kleuren), *Lettertype en grootte* (lettertype, tekstgrootte, vet), *Rechten* (met een teller van wat nog ontbreekt), *Updates*, *Installatie opnieuw uitvoeren* en *Over* (versie, links, licentie). De terugknop gaat één stap omhoog.
+Een onderbalk met vijf vaste plekken: **Live** (het dashboard, met een knop voor de cockpit), **Apps**, **Geschiedenis**, **Meldingen** en **Instellingen**. Instellingen is een overzicht met per onderwerp één korte pagina: *Statusbalkstrook* (met het voorbeeld vast bovenaan, zodat je elke wijziging meteen ziet; de camera heeft een eigen pagina), *Melding en iconen* (één icoon, losse iconen of wisselend, als één keuze), *Welke cijfers*, *Startschermwidgets*, *Tegels*, *Thema* (met een editor voor eigen kleuren), *Lettertype en grootte* (lettertype, tekstgrootte, vet), *Taal*, *Rechten* (met een teller van wat nog ontbreekt), *Updates*, *Installatie opnieuw uitvoeren* en *Over* (versie, links, licentie). De terugknop gaat één stap omhoog.
 
 | Live | Instellingen | Strook en camera | Melding en iconen |
 |---|---|---|---|
-| ![Live](docs/screenshots/dashboard.png) | ![Instellingen](docs/screenshots/widget-tab.png) | ![Strook en camera](docs/screenshots/strip-preview.png) | \1
+| ![Live](docs/screenshots/dashboard.png) | ![Instellingen](docs/screenshots/widget-tab.png) | ![Strook en camera](docs/screenshots/strip-preview.png) | ![Melding en iconen](docs/screenshots/notif-page.png) |
+
 | Thema | Thema bewerken | Lettertype en grootte |
 |---|---|---|
 | ![Thema](docs/screenshots/themes.png) | ![Thema bewerken](docs/screenshots/theme-edit.png) | ![Lettertype en grootte](docs/screenshots/font-page.png) |
@@ -102,6 +143,7 @@ Widgetinstellingen (met de grafiekenschakelaar) en de Snelle-instellingen-tegel:
 
 | Scherm | Wat het doet | Vereist |
 |---|---|---|
+| **Apps → Alle apps** | alle apps in één sorteerbare lijst; tik op een app voor zijn pagina met bediening (zie *Nieuw in 0.9*) | Gebruikstoegang; bediening: Shizuku |
 | **Apps → Dataverbruik** | wifi- en mobiele data per dag, laatste 7 of 30 dagen, met een totaal | Gebruikstoegang |
 | **Apps → Verkeer per app** | download / upload per app (vandaag, 7 of 30 dagen) | Gebruikstoegang |
 | **Apps → Opslag per app** | app, data en **cache** per app, de totale cache, sorteren op grootte of cache. Tik op een app voor de cijfers en de manieren om cache te wissen: *Alle caches wissen* (Shizuku wist de cache van alle apps tegelijk; apps die in gebruik zijn of door het systeem worden beheerd houden soms iets), de infopagina van de app (Opslag → Cache wissen; Android laat een app anders alleen zijn eigen cache wissen) of de opslaginstellingen | Gebruikstoegang (alles wissen: Shizuku) |
@@ -109,10 +151,10 @@ Widgetinstellingen (met de grafiekenschakelaar) en de Snelle-instellingen-tegel:
 | **Apps → Autostart** | apps die zich voor `BOOT_COMPLETED` hebben aangemeld (Android heeft geen echte autostartlijst) | niets (`QUERY_ALL_PACKAGES` wordt bij installatie verleend) |
 | **Apps → Processen** | draaiende processen met CPU en RAM, elke 3 s. Tik op een proces voor details (opdrachtregel, wie het startte, gebruiker, leeftijd, wat het draaiend houdt, de componenten) en acties: de app openen (haalt hem naar voren), appinfo, geforceerd stoppen, het proces beëindigen, de opdrachtregel kopiëren | Shizuku |
 | **Geschiedenis** | gemiddelden per minuut van geheugen, netwerk, ping en CPU tot 24 uur (in het geheugen: het bouwt zich op zolang de app open is of de live monitor draait) | niets |
-| **Meldingen** | melding als geheugen, opslag, ping of temperatuur boven een grens komt (standaard uit, maximaal één per 10 min per onderdeel, vereist de live monitor) | meldingen |
+| **Meldingen** | melding als geheugen, opslag, ping of temperatuur boven een grens komt, of als één app te veel achtergronddata, CPU, geheugen of batterij gebruikt; per melding een geluid naar keuze (alles standaard uit, vereist de live monitor) | meldingen |
 | **Instellingen → Rechten** | één kaart per optionele toestemming met de status en een knop die precies de juiste Android-pagina opent (meldingen, weergeven over andere apps, gebruikstoegang, batterij-optimalisatie, Shizuku) | - |
 
-Nog twee tegels: **Verbinding** (wifi / mobiel, signaal in dBm, linksnelheid, band) en **Uptime**. Alles wat een speciale toestemming nodig heeft wordt uitgelegd waar het gebruikt wordt en linkt rechtstreeks naar de juiste instellingenpagina; de status wordt opnieuw gelezen als je terugkomt. Er verlaat niets het toestel.
+Nog twee tegels: **Verbinding** (wifi / mobiel, signaal in dBm, linksnelheid, band) en **Uptime**. Alles wat een speciale toestemming nodig heeft wordt uitgelegd waar het gebruikt wordt en linkt rechtstreeks naar de juiste instellingenpagina; de status wordt opnieuw gelezen als je terugkomt. Er verlaat niets het toestel tenzij je daarom vraagt (updatecontrole, namen van verbindingen opzoeken).
 
 ![Rechten](docs/screenshots/permissions.png)
 
@@ -171,15 +213,23 @@ Optioneel en standaard uit: *Op updates controleren* (Instellingen → Updates) 
 
 ![De updatecontrole in vier toestanden](docs/screenshots/updates.png)
 
+## Als er iets misgaat: logs en crashrapporten
+
+Elke fout komt in `app.log`, en elke crash (een niet-opgevangen fout op welke thread dan ook, ook in de achtergrondservice of widget) krijgt een eigen rapport `crash-<datum>-fatal.txt` met de volledige stack inclusief oorzaken, versie, telefoonmodel, Androidversie, geheugen en de laatste logregels (de nieuwste 30 blijven bewaard). Een crash buiten Java (native), een ANR (de app reageerde niet) en een app die Android stopte door te weinig geheugen worden bij de volgende start uit Androids eigen geschiedenis opgehaald. De meetthreads starten zichzelf opnieuw na een fout in plaats van de app te laten crashen. Bij de volgende start meldt een venster dat de app gecrasht is, met een knop naar het rapport.
+
+Lees ze in de app: *Instellingen → Logs en crashrapporten* (ook onder *Over*): een bestand openen, kopiëren, delen (mail, chat), alles als één zip delen, de zip op een plek naar keuze bewaren, een korte diagnosetekst kopiëren of de crashrapporten verwijderen. Buiten de app staan dezelfde bestanden in `Android/data/com.ericbruggema.taskbarstatsmobile/files/logs` (via USB of `adb pull`). Er wordt nooit iets verstuurd tenzij je het zelf deelt.
+
+![Pagina Logs en crashrapporten](docs/screenshots/logs.png)
+
 ## Talen
 
-Engels, Nederlands en Duits (`res/values*/strings.xml`), volgens de systeemtaal (taal per app vanaf Android 13).
+Engels, Nederlands, Duits en Arabisch (`res/values*/strings.xml`). De app volgt de taal van de telefoon, of je kiest er een onder *Instellingen → Taal*. Bij Arabisch wordt de hele indeling gespiegeld.
 
-## CPU % met Shizuku
+## Shizuku (CPU % en app-bediening)
 
 1. Installeer de Shizuku-app en start hem (Android 11+: draadloos foutopsporen, geen pc nodig; of `adb`).
-2. Open TaskBarStatsMobile; de CPU-tegel zegt wat er ontbreekt. Tik op **Shizuku-toegang toestaan** en accepteer de vraag van Shizuku.
-3. TaskBarStatsMobile start via Shizuku een kleine `UserService` (shell-rechten) die `/proc/stat` voor hem leest.
+2. Open TaskBarStats for Android; de CPU-tegel zegt wat er ontbreekt. Tik op **Shizuku-toegang toestaan** en accepteer de vraag van Shizuku.
+3. TaskBarStats for Android start via Shizuku een kleine `UserService` (shell-rechten) die `/proc/stat` voor hem leest. Dezelfde service doet de app-bediening, met Androids eigen opdrachten `cmd`, `dumpsys` en `am`.
 
 Shizuku moet na een herstart opnieuw worden gestart (behalve op Android 13+ met zijn automatisch starten op vertrouwd wifi).
 `dumpsys cpuinfo` met de `DUMP`-toestemming is geprobeerd en werkt **niet**: de service is onzichtbaar voor gewone apps (SELinux).
@@ -216,11 +266,16 @@ local.properties (met `sdk.dir`) staat in .gitignore. Alleen getest op een Andro
 | `Themes.kt`, `Fmt.kt` | paletten en import van Windows-thema's; getalopmaak |
 | `ShizukuCpu.kt`, `aidl/IStatsService.aidl` | optionele CPU-bron en proceslijst (`top`) via Shizuku's `UserService` |
 | `AppData.kt` | gebruikstoegang, dataverbruik, verkeer / opslag / schermtijd per app, autostartlijst, procesparsing |
-| `Alerts.kt` | drempelmeldingen |
+| `Alerts.kt`, `AppAlerts.kt`, `AlertSounds.kt` | drempelmeldingen, de meldingen en datalimieten per app, één meldingskanaal per geluid |
+| `AppList.kt`, `AppPage.kt` | de lijst met alle apps en de pagina van één app |
+| `AppUsage.kt` | data per app, batterijschattingen, open verbindingen, services |
+| `Firewall.kt` | welke apps op welk netwerk geblokkeerd zijn, en dat opnieuw zetten na een netwerkwissel |
+| `Lang.kt` | de taalkeuze |
 | `StatusItems.kt`, `Setup.kt` | de gekozen statusbalk-items (iconen tekenen, waarden) en het installatiescherm bij de eerste start |
 | `Tabs2.kt` | de tabbladen Apps, Geschiedenis, Meldingen en Rechten |
+| `AppLog.kt`, `LogsPage.kt` | het logbestand, crashrapporten (vangnet voor niet-opgevangen fouten, Androids exitgeschiedenis) en de pagina om ze te lezen, kopiëren, delen en bewaren |
 | `SettingsPages.kt` | het overzicht Instellingen en zijn pagina's (strook, camera, melding en iconen, cijfers, widgets, thema, updates) |
 
 ## Nog niet gedaan
 
-Blijvende geschiedenis (die staat nu alleen in het geheugen), de Play Store-afbeeldingen en een controle op echte hardware (alles is getest op een Android 15-emulator).
+Blijvende geschiedenis (die staat nu alleen in het geheugen), de Play Store-afbeeldingen, controle van de Arabische tekst en een test op echte hardware en oudere Android-versies (alles is getest op een Android 15-emulator).

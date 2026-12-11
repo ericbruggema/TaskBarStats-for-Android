@@ -62,8 +62,8 @@ object StatusItems {
         "mem" -> "${Fmt.percent(s.memPercent)} · ${Fmt.bytes(s.memUsed)} / ${Fmt.bytes(s.memTotal)}"
         "cpu" -> s.cpuPercent?.let { Fmt.percent(it) } ?: "—"
         "disk" -> "${Fmt.percent(s.storagePercent)} · ${Fmt.bytes(s.storageTotal - s.storageUsed)}"
-        "ping" -> s.pingMs?.let { "$it ms" } ?: "—"
-        else -> s.tempC?.let { String.format("%.0f °C", it) } ?: "—"
+        "ping" -> s.pingMs?.let { Fmt.ms(it) } ?: "—"
+        else -> s.tempC?.let { Fmt.temp(it) } ?: "—"
     }
 
     /** Statusbalkicoon: kop klein boven, waarde groot eronder; wit op transparant (Android kleurt het zelf). */

@@ -84,7 +84,7 @@ class MainActivity : ComponentActivity() {
     /** Kiest een Windows-themabestand (.json) en neemt de kleuren over. */
     val importTheme = registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenDocument()) { uri ->
         if (uri == null) return@registerForActivityResult
-        val pal = try { Themes.parse(contentResolver.openInputStream(uri)!!.bufferedReader().use { it.readText() }) } catch (_: Exception) { null }
+        val pal = try { Themes.parse(contentResolver.openInputStream(uri)!!.bufferedReader().use { it.readText() }) } catch (ex: Exception) { AppLog.swallow("theme-import", ex); null }
         if (pal != null) { Themes.setCustom(this, pal); StatsWidget.update(this) }
         else android.widget.Toast.makeText(this, R.string.theme_import_failed, android.widget.Toast.LENGTH_LONG).show()
     }
@@ -101,10 +101,20 @@ class MainActivity : ComponentActivity() {
         Tiles.load(this)
         ShizukuCpu.init(this)
         openTab(intent.getIntExtra("tab", 0))
+        openApp(intent)
         setContent { Fonts.Scope { if (showSetup) SetupScreen() else App() } }
     }
 
-    override fun onNewIntent(intent: Intent) { super.onNewIntent(intent); if (intent.hasExtra("tab")) openTab(intent.getIntExtra("tab", 0)) }
+    override fun onNewIntent(intent: Intent) { super.onNewIntent(intent); if (intent.hasExtra("tab")) openTab(intent.getIntExtra("tab", 0)); openApp(intent) }
+
+    /** Een tik op een melding over een app opent de pagina van die app. */
+    private fun openApp(intent: Intent) {
+        val pkg = intent.getStringExtra("app") ?: return
+        currentTab = 4
+        appPage = pkg
+    }
+
+    override fun attachBaseContext(newBase: android.content.Context) = super.attachBaseContext(Lang.wrap(newBase))
     override fun onResume() { super.onResume(); resumeTick++ }
     override fun onStart() { super.onStart(); Sampler.acquire(this); ShizukuCpu.refresh() }
     override fun onStop() { Sampler.release(); super.onStop() }
@@ -133,11 +143,14 @@ private fun App() {
             dismissButton = { androidx.compose.material3.TextButton(colors = androidx.compose.material3.ButtonDefaults.textButtonColors(contentColor = Fg), onClick = { UpdateChecker.clearPending(appCtx); update = null }) { Text(stringResource(R.string.update_later)) } },
         )
     }
+    androidx.activity.compose.BackHandler(enabled = appPage != null) { appPage = null }
+    CrashNotice()   // de vorige keer gecrasht? Dan een melding met een knop naar het rapport
     androidx.activity.compose.BackHandler(enabled = tab == TAB_SETTINGS && settingsPage != SP_HUB) { settingsBack() }
     val cutoutMod = if (StatusBarOverlay.avoidCutout(appCtx)) Modifier.windowInsetsPadding(WindowInsets.displayCutout) else Modifier
     Column(Modifier.fillMaxSize().background(Bg).statusBarsPadding().navigationBarsPadding().then(cutoutMod)) {
         Box(Modifier.weight(1f)) {
-            when (tab) {
+            val open = appPage
+            if (open != null) AppPage(open) else when (tab) {
                 0 -> Dashboard(s)
                 1 -> Cockpit(s) { currentTab = 0 }
                 4 -> AppsTab()
@@ -160,7 +173,7 @@ private fun NavBar(tab: Int) {
                 val sel = tab == id
                 val col = if (sel) CMem else Fg.copy(alpha = 0.75f)
                 Column(
-                    Modifier.weight(1f).clickable { if (id == TAB_SETTINGS && sel) settingsPage = SP_HUB else currentTab = id },
+                    Modifier.weight(1f).clickable { appPage = null; if (id == TAB_SETTINGS && sel) settingsPage = SP_HUB else currentTab = id },
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Box(Modifier.clip(RoundedCornerShape(50)).background(if (sel) CMem.copy(alpha = 0.22f) else Color.Transparent).padding(horizontal = 18.dp, vertical = 3.dp)) {
@@ -239,9 +252,9 @@ private fun DashTile(id: String, s: Snapshot, modifier: Modifier) {
         "storage" -> Tile(stringResource(R.string.storage), Fmt.percent(s.storagePercent),
             stringResource(R.string.free_fmt, Fmt.bytes(s.storageTotal - s.storageUsed)), CDisk, emptyList(), null, modifier, bar = s.storagePercent / 100f)
         "ping" -> { val gold = s.pingMs == GOLD_PING_MS
-            Tile(stringResource(R.string.ping), if (gold) "\u2605 1 ms \u2605" else s.pingMs?.let { "$it ms" } ?: "\u2014",
+            Tile(stringResource(R.string.ping), if (gold) "\u2605 1 ms \u2605" else s.pingMs?.let { Fmt.ms(it) } ?: "\u2014",
                 if (gold) stringResource(R.string.ping_gold) else if (s.pingFailed) stringResource(R.string.timeout) else "1.1.1.1", if (gold) GoldColor else CPing, s.pingHist, null, modifier) }
-        "temp" -> Tile(stringResource(R.string.temperature), s.tempC?.let { String.format("%.0f \u00B0C", it) } ?: "\u2014",
+        "temp" -> Tile(stringResource(R.string.temperature), s.tempC?.let { Fmt.temp(it) } ?: "\u2014",
             thermalName(s.thermalStatus), CTemp, s.tempHist, null, modifier)
         "cpu" -> CpuTile(s)
         "wifi" -> Tile(stringResource(R.string.tile_connection), connName(s), connDetail(s), CNet, emptyList(), null, modifier)
@@ -326,10 +339,14 @@ internal fun Tile(
         Text(value, color = Fg, fontSize = valueSize.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 2.dp))
         if (sub.isNotEmpty()) Text(sub, color = Dim, fontSize = 13.sp)
         if (hist.size > 1) Spark(hist, color, fixedMax, 48.dp, Modifier.padding(top = 8.dp))
-        if (bar != null) Canvas(Modifier.padding(top = 10.dp).fillMaxWidth().height(8.dp)) {
-            drawRoundRect(Fg.copy(alpha = 0.18f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(size.height / 2))
-            drawRoundRect(color, size = androidx.compose.ui.geometry.Size(size.width * (if (bar.isNaN()) 0f else bar.coerceIn(0f, 1f)), size.height),
-                cornerRadius = androidx.compose.ui.geometry.CornerRadius(size.height / 2))
+        if (bar != null) {
+            val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
+            Canvas(Modifier.padding(top = 10.dp).fillMaxWidth().height(8.dp)) {
+                val w = size.width * (if (bar.isNaN()) 0f else bar.coerceIn(0f, 1f))
+                drawRoundRect(Fg.copy(alpha = 0.18f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(size.height / 2))
+                drawRoundRect(color, topLeft = Offset(if (rtl) size.width - w else 0f, 0f), size = androidx.compose.ui.geometry.Size(w, size.height),
+                    cornerRadius = androidx.compose.ui.geometry.CornerRadius(size.height / 2))
+            }
         }
     }
 }
@@ -371,8 +388,8 @@ private fun Cockpit(s: Snapshot, onExit: () -> Unit) {
         }
         "storage" -> cells += { mod -> Big(stringResource(R.string.storage), Fmt.percent(s.storagePercent), stringResource(R.string.free_fmt, Fmt.bytes(s.storageTotal - s.storageUsed)), CDisk, emptyList(), null, mod) }
         "ping" -> cells += { mod -> val gold = s.pingMs == GOLD_PING_MS
-            Big(stringResource(R.string.ping), if (gold) "\u2605 1 ms \u2605" else s.pingMs?.let { "$it ms" } ?: "\u2014", if (gold) stringResource(R.string.ping_gold) else "1.1.1.1", if (gold) GoldColor else CPing, s.pingHist, null, mod) }
-        "temp" -> cells += { mod -> Big(stringResource(R.string.temperature), s.tempC?.let { String.format("%.0f \u00B0C", it) } ?: "\u2014", thermalName(s.thermalStatus), CTemp, s.tempHist, null, mod) }
+            Big(stringResource(R.string.ping), if (gold) "\u2605 1 ms \u2605" else s.pingMs?.let { Fmt.ms(it) } ?: "\u2014", if (gold) stringResource(R.string.ping_gold) else "1.1.1.1", if (gold) GoldColor else CPing, s.pingHist, null, mod) }
+        "temp" -> cells += { mod -> Big(stringResource(R.string.temperature), s.tempC?.let { Fmt.temp(it) } ?: "\u2014", thermalName(s.thermalStatus), CTemp, s.tempHist, null, mod) }
         "wifi" -> cells += { mod -> Big(stringResource(R.string.tile_connection), connName(s), connDetail(s), CNet, emptyList(), null, mod) }
         "uptime" -> cells += { mod -> Big(stringResource(R.string.tile_uptime), uptimeText(s.uptimeMs), "", CMem, emptyList(), null, mod) }
         "wifidata" -> cells += { mod -> val (v, sub) = dataText(s, true); Big(stringResource(R.string.tile_wifidata), v, sub, CNet, emptyList(), null, mod) }

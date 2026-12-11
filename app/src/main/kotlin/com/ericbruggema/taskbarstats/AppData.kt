@@ -17,9 +17,9 @@ import java.util.Calendar
 
 /** Gegevens per app: verkeer, opslag, gebruik, autostart en processen. Alles hier draait op een achtergrondthread. */
 object AppData {
-    class Traffic(val label: String, val rx: Long, val tx: Long) { val total get() = rx + tx }
+    class Traffic(val label: String, val pkg: String?, val rx: Long, val tx: Long) { val total get() = rx + tx }
     class Sized(val label: String, val pkg: String, val bytes: Long, val app: Long, val data: Long, val cache: Long)
-    class Used(val label: String, val ms: Long)
+    class Used(val label: String, val pkg: String, val ms: Long)
     class Auto(val label: String, val pkg: String, val system: Boolean)
     class Proc(val pid: Int, val name: String, val label: String, val pkg: String?, val rssKb: Long, val cpu: Float)
     class Day(val start: Long, val wifi: Long, val mobile: Long)
@@ -88,18 +88,19 @@ object AppData {
         val pm = ctx.packageManager
         // meerdere uid's kunnen dezelfde naam hebben (gedeelde uid): per naam optellen
         val byLabel = HashMap<String, LongArray>()
+        val pkgOf = HashMap<String, String>()
         for (uid in rx.keys) {
             val name = when (uid) {
                 NetworkStats.Bucket.UID_REMOVED -> ctx.getString(R.string.uid_removed)
                 NetworkStats.Bucket.UID_TETHERING -> ctx.getString(R.string.uid_tethering)
                 0 -> "Android"
                 2000 -> ctx.getString(R.string.uid_shell)
-                else -> pm.getPackagesForUid(uid)?.firstOrNull()?.let { label(ctx, it) } ?: ctx.getString(R.string.uid_system)
+                else -> pm.getPackagesForUid(uid)?.firstOrNull()?.let { p -> label(ctx, p).also { pkgOf[it] = p } } ?: ctx.getString(R.string.uid_system)
             }
             val a = byLabel.getOrPut(name) { LongArray(2) }
             a[0] += rx[uid] ?: 0L; a[1] += tx[uid] ?: 0L
         }
-        return byLabel.map { Traffic(it.key, it.value[0], it.value[1]) }.filter { it.total > 0 }.sortedByDescending { it.total }.take(30)
+        return byLabel.map { Traffic(it.key, pkgOf[it.key], it.value[0], it.value[1]) }.filter { it.total > 0 }.sortedByDescending { it.total }.take(30)
     }
 
     // --- Opslag per app ---
@@ -130,8 +131,19 @@ object AppData {
         val ms = HashMap<String, Long>()
         for (u in usm.queryUsageStats(UsageStatsManager.INTERVAL_DAILY, from, System.currentTimeMillis()))
             if (u.totalTimeInForeground > 0) ms[u.packageName] = (ms[u.packageName] ?: 0L) + u.totalTimeInForeground
-        return ms.map { Used(label(ctx, it.key), it.value) }.sortedByDescending { it.ms }.take(25)
+        return ms.map { Used(label(ctx, it.key), it.key, it.value) }.sortedByDescending { it.ms }
     }
+
+    /** Schermtijd van één app over de laatste [days] dagen. */
+    fun screenTime(ctx: Context, pkg: String, days: Int): Long = mostUsed(ctx, days).firstOrNull { it.pkg == pkg }?.ms ?: 0L
+
+    /** Opslag van één app, of null als Android die niet geeft. */
+    fun storageOf(ctx: Context, pkg: String): Sized? = try {
+        val ssm = ctx.getSystemService(Context.STORAGE_STATS_SERVICE) as StorageStatsManager
+        val ai = ctx.packageManager.getApplicationInfo(pkg, 0)
+        val st = ssm.queryStatsForPackage(android.os.storage.StorageManager.UUID_DEFAULT, pkg, android.os.UserHandle.getUserHandleForUid(ai.uid))
+        Sized(label(ctx, pkg), pkg, st.appBytes + st.dataBytes + st.cacheBytes, st.appBytes, st.dataBytes, st.cacheBytes)
+    } catch (ex: Exception) { AppLog.swallow("storage", ex); null }
 
     // --- Apps die bij het opstarten van het toestel meedraaien (BOOT_COMPLETED-ontvangers) ---
 
